@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse tables available here contain no customer support ticket data. They cover customers, products, sales reps, orders, order lines and payments only, so the number of tickets enterprise customers opened in 2025 can't be calculated. Enterprise customers can be identified (marts.dim_customers.segment = 'enterprise'), but answering would need a support or helpdesk ticket table with a customer ID and the date each ticket was opened. Orders, returns or cancellations would not be a valid substitute for tickets."
+ },
+ "cost_usd": 0.0029248000000000004,
+ "duration_ms": 2659,
+ "wall_ms": 4243,
+ "attempts": 1,
+ "key": "08a1af73ab464020"
+}

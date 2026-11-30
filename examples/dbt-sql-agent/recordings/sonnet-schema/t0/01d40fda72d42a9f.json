@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT o.sales_rep_id, ROUND(SUM(o.net_revenue), 2) AS revenue\nFROM marts.fct_orders AS o\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\n  AND o.sales_rep_id IS NOT NULL\nGROUP BY o.sales_rep_id\nORDER BY revenue DESC, o.sales_rep_id\nLIMIT 3",
+  "explanation": "This returns the three sales representatives with the highest net revenue from orders dated in 2025, counting only orders flagged as revenue (is_revenue). I've taken \"employee number\" to mean sales_rep_id, as it is the only representative identifier in the listed tables. Orders with no sales representative are excluded. If two representatives tie, the lower ID is listed first."
+ },
+ "cost_usd": 0.0105382,
+ "duration_ms": 5027,
+ "wall_ms": 8379,
+ "attempts": 1,
+ "key": "01d40fda72d42a9f"
+}

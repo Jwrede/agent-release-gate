@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT region, COUNT(DISTINCT sales_rep_id) AS sales_rep_count FROM marts.dim_sales_reps GROUP BY region ORDER BY region;",
+  "explanation": "The question can be answered from marts.dim_sales_reps alone, which has one row per sales rep with a region column. The query groups by region and counts distinct sales_rep_id values. No NOT AVAILABLE columns are used. The table has no status or active flag, so every rep in the table is counted."
+ },
+ "cost_usd": 0.00023687000000000003,
+ "duration_ms": 2701,
+ "wall_ms": 4125,
+ "attempts": 1,
+ "key": "e77683c413e7312f"
+}

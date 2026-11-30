@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE p.method = 'card') / NULLIF(COUNT(*), 0), 2) AS card_payment_pct FROM marts.fct_payments AS p",
+  "explanation": "This is the number of card payments divided by the number of all payments, as a percentage rounded to 2 decimals. All rows in fct_payments are counted, including payments for orders that were later returned, because the question asks about all payments rather than revenue."
+ },
+ "cost_usd": 0.0028549,
+ "duration_ms": 2805,
+ "wall_ms": 5003,
+ "attempts": 1,
+ "key": "0c1b7a087abf9f2f"
+}

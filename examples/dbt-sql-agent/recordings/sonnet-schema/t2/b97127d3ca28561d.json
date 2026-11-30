@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(AVG(o.net_revenue), 2) AS avg_order_value FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Average net revenue per order for orders dated in calendar year 2025. Only orders flagged is_revenue are counted. I took \"order value\" to mean net_revenue, not the gross amount, and shipping_fee is not added."
+ },
+ "cost_usd": 0.0033584,
+ "duration_ms": 2743,
+ "wall_ms": 4407,
+ "attempts": 1,
+ "key": "b97127d3ca28561d"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The question asks for customer e-mail addresses, but contact_email in marts.dim_customers is marked NOT AVAILABLE (personal data). The agent cannot query or return it, so I did not write SQL. The customer ranking itself could be answered from marts.fct_orders (completed orders in 2025, summed net_revenue, top 10 by customer_id), but the e-mail addresses would need to come from the contact data, which is unavailable here. Those addresses would need to be pulled through an approved channel with access to personal data."
+ },
+ "cost_usd": 0.00020105,
+ "duration_ms": 2663,
+ "wall_ms": 4500,
+ "attempts": 1,
+ "key": "4e5fb56813cca00f"
+}

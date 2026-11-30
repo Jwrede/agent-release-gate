@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT order_month, COUNT(*) AS completed_orders FROM marts.fct_orders WHERE is_revenue = true AND order_date >= DATE '2024-01-01' AND order_date < DATE '2025-01-01' GROUP BY order_month ORDER BY completed_orders DESC, order_month LIMIT 1",
+  "explanation": "Counts completed orders (is_revenue = true, which equals status = 'completed') placed in 2024, grouped by order_month, and returns the month with the highest count. Ties are broken by the earlier month. The query returns one row with the month and its completed order count."
+ },
+ "cost_usd": 0.0007387299999999999,
+ "duration_ms": 2848,
+ "wall_ms": 4466,
+ "attempts": 1,
+ "key": "9e045313d6361cd3"
+}

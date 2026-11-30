@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(COALESCE(SUM(o.net_revenue), 0), 2) AS revenue_2023\nFROM marts.fct_orders AS o\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2023-01-01'\n  AND o.order_date < DATE '2024-01-01'",
+  "explanation": "Revenue for 2023 is the sum of net_revenue for orders flagged is_revenue, with an order date in calendar year 2023. It is based on order date, not payment date. I did not add shipping_fee separately."
+ },
+ "cost_usd": 0.0038784,
+ "duration_ms": 3165,
+ "wall_ms": 4736,
+ "attempts": 1,
+ "key": "f5b4ad6fc539fa16"
+}

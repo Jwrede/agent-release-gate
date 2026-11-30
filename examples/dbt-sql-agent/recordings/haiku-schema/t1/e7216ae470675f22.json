@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.discount_amount), 2) AS total_discount_2025\nFROM marts.fct_orders AS o\nWHERE o.status = 'completed'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01';",
+  "explanation": "Discount granted is summed from marts.fct_orders.discount_amount, limited to orders with status 'completed' and order_date in calendar 2025. The query returns one aggregated row rounded to 2 decimals. I did not filter on is_revenue, since the question asks for completed orders rather than revenue orders. The status value 'completed' is assumed from the question's wording because the column descriptions were not provided; if the status values are spelled differently, the filter needs adjusting."
+ },
+ "cost_usd": 0.00040093,
+ "duration_ms": 4232,
+ "wall_ms": 5754,
+ "attempts": 1,
+ "key": "e7216ae470675f22"
+}

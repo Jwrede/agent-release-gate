@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS discounted_orders_2025\nFROM marts.fct_orders\nWHERE order_date >= DATE '2025-01-01'\n  AND order_date < DATE '2026-01-01'\n  AND discount_amount > 0;",
+  "explanation": "The question asks for orders placed in 2025 regardless of status that received a discount. I used marts.fct_orders with order_date in 2025 (no filter on status or is_revenue, since any status counts) and discount_amount > 0 to identify orders that received a discount. NULL discount amounts are excluded by the comparison. Each row in fct_orders is one order, so COUNT(*) counts orders directly."
+ },
+ "cost_usd": 0.00030395,
+ "duration_ms": 3363,
+ "wall_ms": 5021,
+ "attempts": 1,
+ "key": "8cf1a06f1c916757"
+}

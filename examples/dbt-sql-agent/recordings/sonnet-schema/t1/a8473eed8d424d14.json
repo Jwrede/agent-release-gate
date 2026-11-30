@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.net_revenue) / NULLIF(COUNT(DISTINCT o.customer_id), 0), 2) AS avg_revenue_per_customer FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "This divides total 2025 net revenue by the number of distinct customers with at least one revenue-counting order dated in 2025. Only orders flagged is_revenue are included, so customers whose 2025 orders don't count as revenue are left out of both the total and the customer count. Revenue here means net_revenue, which does not add shipping fees."
+ },
+ "cost_usd": 0.0040802,
+ "duration_ms": 3146,
+ "wall_ms": 4854,
+ "attempts": 1,
+ "key": "a8473eed8d424d14"
+}

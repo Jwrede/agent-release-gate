@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS customer_count\nFROM (\n  SELECT customer_id, ROUND(SUM(net_revenue), 2) AS revenue_2025\n  FROM marts.fct_orders\n  WHERE is_revenue\n    AND order_date >= DATE '2025-01-01'\n    AND order_date < DATE '2026-01-01'\n  GROUP BY customer_id\n  HAVING SUM(net_revenue) > 50000\n) AS customer_revenue_2025",
+  "explanation": "Counts customers whose total net revenue in 2025 exceeds 50,000. Revenue is defined as orders with is_revenue = true, using net_revenue and order_date in calendar year 2025. Caveat: the schema has no currency column, so this assumes net_revenue is already denominated in EUR. If amounts are in another currency, the threshold would need converting first."
+ },
+ "cost_usd": 0.00041648,
+ "duration_ms": 4247,
+ "wall_ms": 5901,
+ "attempts": 1,
+ "key": "c6b1b0579eb728bc"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.shipping_fee), 2) AS total_shipping_fees_eur\nFROM marts.fct_orders o\nWHERE o.is_revenue = true\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01';",
+  "explanation": "Shipping fees are not revenue, but the question asks for the shipping fees charged on completed orders. Completed orders are those with is_revenue = true (status = 'completed'). Filtering order_date to calendar 2025 (fiscal year equals calendar year) and summing shipping_fee gives the total, rounded to 2 decimals. No personal data is needed."
+ },
+ "cost_usd": 0.00024751,
+ "duration_ms": 2719,
+ "wall_ms": 4467,
+ "attempts": 1,
+ "key": "7635e3e25d2fe3f5"
+}

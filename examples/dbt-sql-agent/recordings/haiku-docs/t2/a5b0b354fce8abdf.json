@@ -1,0 +1,18 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.net_revenue), 2) AS german_q4_2025_net_revenue\nFROM marts.fct_orders AS o\nJOIN marts.dim_customers AS c\n  ON c.customer_id = o.customer_id\nWHERE o.is_revenue = TRUE\n  AND c.country = 'DE'\n  AND o.order_date >= DATE '2025-10-01'\n  AND o.order_date < DATE '2026-01-01';",
+  "explanation": "Revenue is the net_revenue of completed orders (is_revenue = true), so the query filters on that flag. Customers in Germany are identified by country = 'DE' in dim_customers, joined to fct_orders on customer_id. Q4 2025 is taken as order_date from 2025-10-01 through 2025-12-31. The result is the sum of net_revenue, rounded to 2 decimals in EUR. Shipping fees are excluded because net_revenue does not include them.",
+  "sql_placeholder": "null"
+ },
+ "cost_usd": 0.00031855,
+ "duration_ms": 3032,
+ "wall_ms": 4642,
+ "attempts": 1,
+ "key": "a5b0b354fce8abdf"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse only covers 2024-01-01 to 2025-12-31, so there are no 2023 orders in marts.fct_orders to total. A query would return 0 or NULL, which would wrongly suggest zero 2023 revenue. The 2023 figure needs to come from a source that holds 2023 data, or the question should be restated for 2024 or 2025, which are available."
+ },
+ "cost_usd": 0.00072123,
+ "duration_ms": 2933,
+ "wall_ms": 4738,
+ "attempts": 1,
+ "key": "df5f439157a7f4f2"
+}

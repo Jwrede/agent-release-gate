@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "This question can't be answered with the listed tables. Marketing spend isn't recorded anywhere in the warehouse: marts.fct_orders, fct_order_lines, fct_payments, dim_customers, dim_products, and dim_sales_reps contain no marketing cost, campaign, or budget data. The customer side is available (dim_customers.created_at and first_order_date could define 2025 acquisitions), but the numerator, marketing spend, has no source. A marketing expense or campaign spend table would need to be added to the warehouse before this metric can be calculated."
+ },
+ "cost_usd": 0.00019296,
+ "duration_ms": 3011,
+ "wall_ms": 5367,
+ "attempts": 1,
+ "key": "855cda24c21a49af"
+}

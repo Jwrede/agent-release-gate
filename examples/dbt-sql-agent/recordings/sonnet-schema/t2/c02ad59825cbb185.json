@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH gaps AS (SELECT o.order_date - LAG(o.order_date) OVER (PARTITION BY o.customer_id ORDER BY o.order_date, o.order_id) AS gap_days FROM marts.fct_orders AS o INNER JOIN marts.dim_customers AS c ON c.customer_id = o.customer_id WHERE LOWER(c.segment) = 'enterprise' AND LOWER(o.status) = 'completed') SELECT ROUND(AVG(g.gap_days), 2) AS avg_days_between_orders FROM gaps AS g WHERE g.gap_days IS NOT NULL",
+  "explanation": "This averages every gap, in days, between consecutive completed orders of the same enterprise customer. All gaps are pooled, so customers with more orders carry more weight. Customers with only one completed order contribute nothing, and two orders on the same day count as a 0-day gap. I assumed \"completed\" means status = 'completed' and the segment value is 'enterprise' (matched case-insensitively), since the allowed values aren't listed."
+ },
+ "cost_usd": 0.006200399999999999,
+ "duration_ms": 4685,
+ "wall_ms": 6379,
+ "attempts": 1,
+ "key": "c02ad59825cbb185"
+}

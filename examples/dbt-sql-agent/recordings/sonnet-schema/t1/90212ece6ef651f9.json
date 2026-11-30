@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE o.status = 'returned') / NULLIF(COUNT(*), 0), 2) AS returned_pct FROM marts.fct_orders AS o WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "This divides the orders placed in 2025 that have a returned status by all orders placed in 2025, in every status, and rounds to 2 decimals. It assumes returned orders are stored as status = 'returned'. The column description I have doesn't list the status values, so please check that spelling."
+ },
+ "cost_usd": 0.0037492,
+ "duration_ms": 3186,
+ "wall_ms": 4826,
+ "attempts": 1,
+ "key": "90212ece6ef651f9"
+}

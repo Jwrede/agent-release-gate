@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS active_product_count FROM marts.dim_products WHERE is_active = true",
+  "explanation": "The question asks for the number of currently active products. dim_products has an is_active boolean (false for discontinued products), so counting rows where is_active is true gives the answer. No revenue or order filters apply."
+ },
+ "cost_usd": 0.00013087,
+ "duration_ms": 1929,
+ "wall_ms": 3840,
+ "attempts": 1,
+ "key": "ff8594bd16f36d5a"
+}

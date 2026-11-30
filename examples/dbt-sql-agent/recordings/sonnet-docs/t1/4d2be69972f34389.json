@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(AVG(o.item_count), 2) AS avg_items_per_order FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "This averages item_count, the total quantity of units on an order, across completed orders (is_revenue true) placed in 2025. It counts units, not distinct order lines or products."
+ },
+ "cost_usd": 0.0027843,
+ "duration_ms": 2888,
+ "wall_ms": 4799,
+ "attempts": 1,
+ "key": "4d2be69972f34389"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS new_customers\nFROM (\n  SELECT o.customer_id\n  FROM marts.fct_orders AS o\n  WHERE o.status = 'completed'\n  GROUP BY o.customer_id\n  HAVING MIN(o.order_date) >= DATE '2025-01-01'\n     AND MIN(o.order_date) < DATE '2026-01-01'\n) AS f",
+  "explanation": "Counts customers whose earliest order with status 'completed' falls in 2025. I assumed 'completed' is the exact status value, since the status values aren't documented. I calculated the first order from fct_orders rather than using dim_customers.first_order_date, because it isn't stated whether that column covers only completed orders."
+ },
+ "cost_usd": 0.0089482,
+ "duration_ms": 3652,
+ "wall_ms": 5837,
+ "attempts": 1,
+ "key": "0654804480906150"
+}

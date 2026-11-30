@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "I can't calculate this because the available tables contain no marketing spend data, such as campaign costs, advertising budgets or expense records. Shipping fees, discounts and cost of goods sold are not marketing spend and shouldn't be used as a substitute.\n\nThe warehouse can show how many customers were acquired in 2025, for example those whose first completed order (marts.dim_customers.first_order_date) fell in 2025. If you provide the 2025 marketing spend from finance or another source, you can divide it by that count. I can write the query for the count if you'd like."
+ },
+ "cost_usd": 0.0130042,
+ "duration_ms": 2496,
+ "wall_ms": 4276,
+ "attempts": 1,
+ "key": "4f543d8c99d991d0"
+}

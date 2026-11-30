@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS open_orders FROM marts.fct_orders WHERE status = 'open'",
+  "explanation": "Counts orders whose status is 'open'. The table listing doesn't give the allowed status values, so 'open' is an assumption. If your data marks unfinished orders differently (for example 'pending'), the filter needs to change. This is based on order status, not on whether the order has been paid."
+ },
+ "cost_usd": 0.0079762,
+ "duration_ms": 3445,
+ "wall_ms": 5119,
+ "attempts": 1,
+ "key": "bad6e012974a2c55"
+}

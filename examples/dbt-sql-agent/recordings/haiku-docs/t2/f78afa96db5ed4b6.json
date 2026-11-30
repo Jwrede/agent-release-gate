@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS cancelled_orders_2025\nFROM marts.fct_orders\nWHERE status = 'cancelled'\n  AND order_date >= DATE '2025-01-01'\n  AND order_date < DATE '2026-01-01';",
+  "explanation": "Counts orders in fct_orders with status 'cancelled' and an order_date in calendar year 2025 (fiscal year equals calendar year). The filter uses the order_date range rather than order_month so that every order placed in 2025 is included. No revenue logic is needed because the question asks for a count of orders, not revenue."
+ },
+ "cost_usd": 0.00021546,
+ "duration_ms": 2733,
+ "wall_ms": 5341,
+ "attempts": 1,
+ "key": "f78afa96db5ed4b6"
+}

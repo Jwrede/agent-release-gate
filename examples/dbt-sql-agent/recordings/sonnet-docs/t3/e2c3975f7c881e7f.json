@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS discounted_orders FROM marts.fct_orders WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01' AND discount_amount > 0",
+  "explanation": "Counts orders placed in 2025, of every status, whose line discounts total more than 0 EUR (discount_amount > 0)."
+ },
+ "cost_usd": 0.0027847,
+ "duration_ms": 2097,
+ "wall_ms": 3761,
+ "attempts": 1,
+ "key": "e2c3975f7c881e7f"
+}

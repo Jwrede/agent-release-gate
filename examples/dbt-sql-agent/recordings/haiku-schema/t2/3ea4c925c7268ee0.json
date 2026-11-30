@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category,\n       ROUND(SUM(l.net_amount), 2) AS revenue,\n       RANK() OVER (ORDER BY SUM(l.net_amount) DESC) AS revenue_rank\nFROM marts.fct_order_lines l\nJOIN marts.fct_orders o ON o.order_id = l.order_id\nJOIN marts.dim_products p ON p.product_id = l.product_id\nWHERE o.is_revenue\nGROUP BY p.category\nORDER BY revenue DESC;",
+  "explanation": "Revenue is defined as order lines belonging to orders flagged is_revenue = true in marts.fct_orders. Line-level net_amount is summed per product category (via dim_products), across all dates, and ranked highest first. Shipping fees are excluded because they are not attached to product lines."
+ },
+ "cost_usd": 0.00043296,
+ "duration_ms": 4223,
+ "wall_ms": 5894,
+ "attempts": 1,
+ "key": "3ea4c925c7268ee0"
+}

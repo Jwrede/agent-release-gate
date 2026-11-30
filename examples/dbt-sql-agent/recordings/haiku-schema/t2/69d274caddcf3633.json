@@ -1,0 +1,18 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(AVG(o.item_count)::numeric, 2) AS avg_items_per_completed_order\nFROM marts.fct_orders AS o\nWHERE o.status = 'completed'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01';",
+  "explanation": "The question is answerable from marts.fct_orders. I filtered to orders with status 'completed' and order_date in calendar year 2025, then averaged item_count (the number of items per order) and rounded to 2 decimals. I did not run the query, and I assumed the literal status value 'completed' matches how the warehouse labels completed orders; the column descriptions were not provided, so if completed orders are instead identified by is_revenue, the filter would need to change.",
+  "sql_null": "null"
+ },
+ "cost_usd": 0.00035191000000000004,
+ "duration_ms": 3999,
+ "wall_ms": 5659,
+ "attempts": 1,
+ "key": "69d274caddcf3633"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS customer_count FROM (SELECT o.customer_id FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY o.customer_id HAVING SUM(o.net_revenue) > 50000) AS t",
+  "explanation": "Counts customers whose total net revenue from revenue-counting orders (is_revenue) dated in 2025 is strictly above 50,000. \"Revenue\" is taken to mean net_revenue, which excludes shipping fees, and amounts are assumed to be in EUR."
+ },
+ "cost_usd": 0.0083662,
+ "duration_ms": 3177,
+ "wall_ms": 5001,
+ "attempts": 1,
+ "key": "385b3a3bb46a71ed"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH completed_orders AS (\n  SELECT\n    o.customer_id,\n    o.order_date,\n    LAG(o.order_date) OVER (\n      PARTITION BY o.customer_id\n      ORDER BY o.order_date, o.order_id\n    ) AS prev_order_date\n  FROM marts.fct_orders o\n  JOIN marts.dim_customers c\n    ON c.customer_id = o.customer_id\n  WHERE lower(c.segment) = 'enterprise'\n    AND o.status = 'completed'\n)\nSELECT\n  ROUND(AVG(order_date - prev_order_date)::numeric, 2) AS avg_days_between_orders\nFROM completed_orders\nWHERE prev_order_date IS NOT NULL;",
+  "explanation": "The query pairs each completed order with the same customer's previous completed order using LAG, restricted to customers whose segment is 'enterprise', and averages the day gaps across all consecutive pairs. Assumptions to verify: \"completed\" is taken as status = 'completed' (the status values were not checked; if revenue-defining is_revenue = true is intended instead, swap the filter), and the segment label is matched case-insensitively. The average is pooled across all consecutive order pairs rather than averaged per customer first."
+ },
+ "cost_usd": 0.0007964300000000001,
+ "duration_ms": 5168,
+ "wall_ms": 6518,
+ "attempts": 1,
+ "key": "7cf2d925005c75dd"
+}

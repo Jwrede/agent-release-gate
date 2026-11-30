@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS customers_first_completed_order_2025 FROM marts.dim_customers WHERE first_order_date >= DATE '2025-01-01' AND first_order_date < DATE '2026-01-01';",
+  "explanation": "dim_customers.first_order_date is the date of each customer's first completed order (null if none), so counting customers whose first_order_date falls in 2025 answers the question. Fiscal year equals calendar year, so the range is 2025-01-01 through 2025-12-31."
+ },
+ "cost_usd": 0.00074923,
+ "duration_ms": 2572,
+ "wall_ms": 4076,
+ "attempts": 1,
+ "key": "2d4f2b4239dfeeb0"
+}

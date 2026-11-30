@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category,\n       ROUND(SUM(l.net_amount) FILTER (WHERE o.order_date >= DATE '2024-01-01' AND o.order_date < DATE '2025-01-01'), 2) AS revenue_2024,\n       ROUND(SUM(l.net_amount) FILTER (WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'), 2) AS revenue_2025,\n       ROUND(COALESCE(SUM(l.net_amount) FILTER (WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'), 0)\n             - COALESCE(SUM(l.net_amount) FILTER (WHERE o.order_date >= DATE '2024-01-01' AND o.order_date < DATE '2025-01-01'), 0), 2) AS revenue_increase\nFROM marts.fct_order_lines AS l\nJOIN marts.fct_orders AS o ON o.order_id = l.order_id\nJOIN marts.dim_products AS p ON p.product_id = l.product_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2024-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY p.category\nORDER BY revenue_increase DESC\nLIMIT 1",
+  "explanation": "This sums line net amounts (after discount, excluding shipping) from completed orders only, by product category, for 2024 and 2025 based on order date. It returns the category with the largest EUR change from 2024 to 2025, along with both years' revenue. The change includes the effect of the 4% list price increase in 2025. If every category declined, the result would be the one with the smallest decline, shown as a negative value."
+ },
+ "cost_usd": 0.0080854,
+ "duration_ms": 5374,
+ "wall_ms": 7044,
+ "attempts": 1,
+ "key": "815b27df94e88f51"
+}

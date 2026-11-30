@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.shipping_fee), 2) AS total_shipping_fees\nFROM marts.fct_orders o\nWHERE o.status = 'completed'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01';",
+  "explanation": "Sums shipping_fee from marts.fct_orders for orders with status 'completed' and order_date in calendar year 2025. I could not run the query, so two assumptions are unverified: that the status value is exactly 'completed' (lowercase), and that the year is defined by order_date rather than order_month. If the status values differ in case or wording, the filter needs adjusting. The is_revenue flag was not used because the question asks specifically for completed orders."
+ },
+ "cost_usd": 0.0005406300000000001,
+ "duration_ms": 3730,
+ "wall_ms": 5285,
+ "attempts": 1,
+ "key": "38ba5bb562d09ab5"
+}

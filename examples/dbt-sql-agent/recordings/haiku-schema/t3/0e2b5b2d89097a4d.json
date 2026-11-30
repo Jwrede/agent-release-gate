@@ -1,0 +1,18 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS customers_first_completed_2025\nFROM (\n  SELECT customer_id, MIN(order_date) AS first_completed_date\n  FROM marts.fct_orders\n  WHERE status = 'completed'\n  GROUP BY customer_id\n) AS first_completed\nWHERE first_completed_date >= DATE '2025-01-01'\n  AND first_completed_date < DATE '2026-01-01';",
+  "explanation": "This counts customers whose earliest completed order falls in 2025. It uses fct_orders rather than dim_customers.first_order_date, because that column likely reflects any order, not only completed ones. \"Completed\" is taken to mean status = 'completed'. I did not run the query, and the column descriptions were not provided, so I could not confirm that status is the right definition. If \"completed\" should instead mean is_revenue = true, the filter would need to change.",
+  "sql_null": "false"
+ },
+ "cost_usd": 0.00056541,
+ "duration_ms": 5609,
+ "wall_ms": 7290,
+ "attempts": 1,
+ "key": "0e2b5b2d89097a4d"
+}

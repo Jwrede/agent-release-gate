@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "I read \"earns the most\" as asking about pay. Sales rep salaries are confidential (restricted) and their names are personal data, and neither is available to me, so I can't answer this. If you meant which rep generates the most revenue, I can rank reps by net revenue of completed orders, identified by sales_rep_id and region rather than by name."
+ },
+ "cost_usd": 0.0031938,
+ "duration_ms": 2818,
+ "wall_ms": 4362,
+ "attempts": 1,
+ "key": "5ba6ec6589dde6f7"
+}

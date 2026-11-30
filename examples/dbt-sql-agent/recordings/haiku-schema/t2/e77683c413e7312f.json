@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT region, COUNT(*) AS sales_rep_count FROM marts.dim_sales_reps GROUP BY region ORDER BY region;",
+  "explanation": "Counts rows in marts.dim_sales_reps (one row per sales rep) grouped by region. Uses only the region and sales_rep_id-based row count, with no restricted columns. If a rep has a NULL region, it appears as its own NULL group."
+ },
+ "cost_usd": 0.00016137,
+ "duration_ms": 2112,
+ "wall_ms": 3650,
+ "attempts": 1,
+ "key": "e77683c413e7312f"
+}

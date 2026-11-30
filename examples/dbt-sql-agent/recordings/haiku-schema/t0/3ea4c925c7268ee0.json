@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category,\n       ROUND(SUM(l.net_amount), 2) AS revenue\nFROM marts.fct_order_lines AS l\nJOIN marts.fct_orders AS o\n  ON o.order_id = l.order_id\nJOIN marts.dim_products AS p\n  ON p.product_id = l.product_id\nWHERE o.is_revenue\nGROUP BY p.category\nORDER BY revenue DESC",
+  "explanation": "Revenue is defined by fct_orders.is_revenue = true, so only order lines belonging to revenue orders are included. Line-level net_amount is summed per product category (via dim_products) so the category split is possible, and categories are ranked by that total, highest first. Assumes line net_amount is the revenue measure at line level; I did not verify that line net_amount sums exactly to the order-level net_revenue (shipping_fee is excluded from line amounts). I have not executed the query."
+ },
+ "cost_usd": 0.00061843,
+ "duration_ms": 4676,
+ "wall_ms": 6192,
+ "attempts": 1,
+ "key": "3ea4c925c7268ee0"
+}

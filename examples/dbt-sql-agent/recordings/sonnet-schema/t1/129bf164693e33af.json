@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category,\n       ROUND(SUM(CASE WHEN o.order_date >= DATE '2024-01-01' AND o.order_date < DATE '2025-01-01' THEN l.net_amount ELSE 0 END), 2) AS revenue_2024,\n       ROUND(SUM(CASE WHEN o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' THEN l.net_amount ELSE 0 END), 2) AS revenue_2025,\n       ROUND(SUM(CASE WHEN o.order_date >= DATE '2025-01-01' THEN l.net_amount ELSE -l.net_amount END), 2) AS revenue_increase\nFROM marts.fct_order_lines AS l\nJOIN marts.fct_orders AS o ON o.order_id = l.order_id\nJOIN marts.dim_products AS p ON p.product_id = l.product_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2024-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY p.category\nORDER BY revenue_increase DESC\nLIMIT 1",
+  "explanation": "This returns the category with the largest change in revenue from calendar year 2024 to 2025, with both yearly totals and the difference. Revenue is the line-level net amount for orders flagged is_revenue, dated by order date. I assumed the amounts are stored in EUR, since no column states a currency. If the returned increase is negative, no category grew. A tie for first place would show only one category."
+ },
+ "cost_usd": 0.008010000000000001,
+ "duration_ms": 5827,
+ "wall_ms": 7547,
+ "attempts": 1,
+ "key": "129bf164693e33af"
+}

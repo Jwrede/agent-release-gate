@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS open_orders FROM marts.fct_orders WHERE status = 'open'",
+  "explanation": "Counts orders in marts.fct_orders with status 'open'. The data covers 2024-01-01 to 2025-12-31, with a reporting date of 2025-12-31."
+ },
+ "cost_usd": 0.0022435000000000003,
+ "duration_ms": 1957,
+ "wall_ms": 3531,
+ "attempts": 1,
+ "key": "70a21f578dd85eaf"
+}

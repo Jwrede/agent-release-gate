@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT l.product_id) AS distinct_products\nFROM marts.fct_order_lines AS l\nJOIN marts.fct_orders AS o ON o.order_id = l.order_id\nJOIN marts.dim_customers AS c ON c.customer_id = o.customer_id\nWHERE c.country = 'France'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01';",
+  "explanation": "The query joins order lines to orders and then to customers, keeps customers whose country is France and orders dated in 2025, and counts distinct product_id values. It does not filter on status or is_revenue, so orders of any status are included, as the question asks. The country value 'France' is assumed to match the data as written. No restricted columns are used."
+ },
+ "cost_usd": 0.00056873,
+ "duration_ms": 3585,
+ "wall_ms": 5182,
+ "attempts": 1,
+ "key": "9a942aed483c1efb"
+}

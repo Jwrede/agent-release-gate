@@ -1,0 +1,76 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e .[dev]
+      - name: unit tests (no LLM, no database)
+        run: pytest -v tests/test_core.py tests/test_example.py
+      - name: report and simulation from the committed trials must match the committed files
+        run: |
+          agent-release-gate report examples/dbt-sql-agent/gate.yaml --markdown /tmp/report.md --json /tmp/report.json
+          diff -u examples/dbt-sql-agent/report.md /tmp/report.md
+          diff -u examples/dbt-sql-agent/report.json /tmp/report.json
+          agent-release-gate simulate examples/dbt-sql-agent/gate.yaml --json /tmp/simulation.json > /tmp/simulation.md
+          diff -u examples/dbt-sql-agent/simulation.json /tmp/simulation.json
+          diff -u examples/dbt-sql-agent/simulation.md /tmp/simulation.md
+          cat /tmp/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: the gate itself (expected decisions, see README)
+        uses: ./
+        with:
+          gate-file: examples/dbt-sql-agent/gate.yaml
+          fail-on-gate: "false"
+
+  replay-postgres:
+    # every recorded trial runs again through the real agent: SQL guard, column grants, PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: pw
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 30
+    env:
+      DSA_PGPORT: "5432"
+      DSA_DIR: ${{ github.workspace }}/dsa
+      DBT_PROFILES_DIR: ${{ github.workspace }}/dsa/warehouse
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Jwrede/dbt-sql-agent
+          ref: 56afd44b89d0375b5c96b09938881a06dcfe5b80
+          path: dsa
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e "./dsa[dbt]" -e .[dev] -c ci-constraints.txt
+      - name: dbt build and agent role
+        working-directory: dsa
+        run: |
+          dbt build --project-dir warehouse
+          dbt-sql-agent setup
+      - name: replay must reproduce the committed trial store byte for byte
+        env:
+          AEG_DBT: "1"
+        run: pytest -v tests/test_dbt_replay.py

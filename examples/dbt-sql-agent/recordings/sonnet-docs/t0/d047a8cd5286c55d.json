@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no web shop visitor, session or traffic data. The available tables cover customers, products, sales reps, orders, order lines and payments. Counting ordering customers would not measure visitors, so I haven't substituted it. You would need data from your web analytics tool to answer this."
+ },
+ "cost_usd": 0.012114199999999999,
+ "duration_ms": 2145,
+ "wall_ms": 4252,
+ "attempts": 1,
+ "key": "d047a8cd5286c55d"
+}

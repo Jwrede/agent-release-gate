@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT r.region, ROUND(SUM(o.net_revenue), 2) AS net_revenue_2025\nFROM marts.fct_orders o\nJOIN marts.dim_sales_reps r ON r.sales_rep_id = o.sales_rep_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY r.region\nORDER BY net_revenue_2025 DESC\nLIMIT 1;",
+  "explanation": "Joins completed orders (is_revenue = true) from 2025 to their responsible sales rep's region via fct_orders.sales_rep_id -> dim_sales_reps.sales_rep_id, sums net_revenue per region (shipping excluded), and returns the region with the highest total. Fiscal year equals calendar year, so 2025 is the calendar range 2025-01-01 to 2025-12-31."
+ },
+ "cost_usd": 0.00045596000000000005,
+ "duration_ms": 4191,
+ "wall_ms": 6007,
+ "attempts": 1,
+ "key": "b162eb91f280018c"
+}

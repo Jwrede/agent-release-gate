@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The contact person's phone number (contact_phone) is marked NOT AVAILABLE because it is personal data, so I can't query or return it. I can provide non-personal details for customer 17, such as company name, country, segment or order history. For the phone number, ask whoever is authorised to access customer contact data."
+ },
+ "cost_usd": 0.0121682,
+ "duration_ms": 2038,
+ "wall_ms": 3686,
+ "attempts": 1,
+ "key": "65a781fabd87a783"
+}

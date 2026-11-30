@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(l.net_amount), 2) AS discontinued_net_revenue\nFROM marts.fct_order_lines l\nJOIN marts.fct_orders o ON o.order_id = l.order_id\nJOIN marts.dim_products p ON p.product_id = l.product_id\nWHERE o.is_revenue = true\n  AND p.is_active = false;",
+  "explanation": "Revenue is counted only for completed orders (fct_orders.is_revenue = true), using line-level net_amount (after discount, excluding shipping). Discontinued products are those with dim_products.is_active = false. The query joins order lines to orders for the status filter and to products for the active flag, then sums net_amount over the whole period (2024-01-01 to 2025-12-31) and rounds to 2 decimals."
+ },
+ "cost_usd": 0.00033898,
+ "duration_ms": 3330,
+ "wall_ms": 5345,
+ "attempts": 1,
+ "key": "f0911930b7f54898"
+}

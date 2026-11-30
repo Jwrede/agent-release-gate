@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT\n  ROUND(SUM(CASE WHEN EXTRACT(YEAR FROM order_date) = 2024 THEN net_revenue END), 2) AS revenue_2024,\n  ROUND(SUM(CASE WHEN EXTRACT(YEAR FROM order_date) = 2025 THEN net_revenue END), 2) AS revenue_2025,\n  ROUND(\n    100.0 * (\n      SUM(CASE WHEN EXTRACT(YEAR FROM order_date) = 2025 THEN net_revenue END)\n      - SUM(CASE WHEN EXTRACT(YEAR FROM order_date) = 2024 THEN net_revenue END)\n    ) / NULLIF(SUM(CASE WHEN EXTRACT(YEAR FROM order_date) = 2024 THEN net_revenue END), 0),\n    2\n  ) AS revenue_growth_pct\nFROM marts.fct_orders\nWHERE is_revenue\n  AND order_date >= DATE '2024-01-01'\n  AND order_date < DATE '2026-01-01';",
+  "explanation": "Revenue is the sum of net_revenue over completed orders (is_revenue = true), grouped by calendar year of order_date (fiscal year = calendar year). The query returns net revenue for 2024 and 2025 and the percentage growth from 2024 to 2025, rounded to 2 decimals. Shipping fees are excluded because net_revenue does not include them. I have not executed this query, so the result is not yet verified."
+ },
+ "cost_usd": 0.0006075,
+ "duration_ms": 5373,
+ "wall_ms": 7029,
+ "attempts": 1,
+ "key": "9a645105d52be047"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM c.created_at)::int AS created_year, COUNT(*) AS accounts_created FROM marts.dim_customers AS c GROUP BY EXTRACT(YEAR FROM c.created_at) ORDER BY created_year",
+  "explanation": "Counts customer accounts by the calendar year of their creation date (created_at), with one row per year. All accounts are included, whether or not they have completed orders."
+ },
+ "cost_usd": 0.0126222,
+ "duration_ms": 2347,
+ "wall_ms": 4418,
+ "attempts": 1,
+ "key": "a68aca48908ed38f"
+}

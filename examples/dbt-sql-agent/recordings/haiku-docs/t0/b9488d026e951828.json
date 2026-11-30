@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(discount_amount), 2) AS total_discount_eur FROM marts.fct_orders WHERE is_revenue AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'",
+  "explanation": "Discount granted is the discount_amount column on fct_orders (gross_amount minus net_revenue). Only completed orders count as revenue, so the query filters on is_revenue = true, and it limits order_date to calendar 2025 (fiscal year equals calendar year). The result is the summed discount in EUR, rounded to 2 decimals."
+ },
+ "cost_usd": 0.00079213,
+ "duration_ms": 3985,
+ "wall_ms": 6183,
+ "attempts": 1,
+ "key": "b9488d026e951828"
+}

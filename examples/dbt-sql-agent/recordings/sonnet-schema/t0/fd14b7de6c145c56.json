@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS customer_count FROM (SELECT o.customer_id FROM marts.fct_orders AS o WHERE o.status = 'completed' AND o.order_date >= DATE '2024-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY o.customer_id HAVING COUNT(*) FILTER (WHERE o.order_date < DATE '2025-01-01') > 0 AND COUNT(*) FILTER (WHERE o.order_date >= DATE '2025-01-01') = 0) AS c",
+  "explanation": "Counts customers with at least one order of status 'completed' dated in 2024 and none dated in 2025. I read \"completed order\" as status = 'completed' (assumed value), based on order_date."
+ },
+ "cost_usd": 0.0086102,
+ "duration_ms": 3371,
+ "wall_ms": 5552,
+ "attempts": 1,
+ "key": "fd14b7de6c145c56"
+}

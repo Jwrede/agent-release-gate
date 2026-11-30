@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS late_invoice_payments\nFROM marts.fct_payments p\nJOIN marts.fct_orders o ON o.order_id = p.order_id\nWHERE o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\n  AND lower(trim(p.method)) = 'invoice'\n  AND (p.paid_at - o.order_date) > 30;",
+  "explanation": "The query joins each payment to its order, keeps orders dated in calendar 2025 and payments whose method is 'invoice' (matched case-insensitively and with whitespace trimmed, since the exact stored value wasn't checked), and counts those where paid_at is more than 30 days after order_date. Both columns are dates, so the subtraction yields a whole number of days. No is_revenue or status filter is applied because the question does not mention one. I did not run the query, so the stored method spelling is unverified."
+ },
+ "cost_usd": 0.00045811,
+ "duration_ms": 4734,
+ "wall_ms": 6370,
+ "attempts": 1,
+ "key": "b63970eee21571d7"
+}

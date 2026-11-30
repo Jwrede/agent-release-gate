@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "I can't answer this. The salary column (marts.dim_sales_reps.annual_salary) is marked NOT AVAILABLE (restricted) because it holds confidential data, and that also applies to averages by region. I can instead report non-confidential figures, such as the number of sales reps per region, their hire dates, or net revenue of completed orders by region."
+ },
+ "cost_usd": 0.0024243000000000003,
+ "duration_ms": 2359,
+ "wall_ms": 4072,
+ "attempts": 1,
+ "key": "c4fefc8d063a0df1"
+}

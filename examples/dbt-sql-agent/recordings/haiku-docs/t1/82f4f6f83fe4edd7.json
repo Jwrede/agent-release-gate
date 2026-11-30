@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT l.product_id) AS distinct_products_ordered\nFROM marts.fct_order_lines AS l\nJOIN marts.fct_orders AS o ON o.order_id = l.order_id\nJOIN marts.dim_customers AS c ON c.customer_id = o.customer_id\nWHERE c.country = 'FR'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01';",
+  "explanation": "Counts distinct products on order lines whose parent order was placed in 2025 by a customer with country 'FR', regardless of order status (no is_revenue filter, since the question counts orders of any status). Customer country comes from marts.dim_customers, which is the customer-level country field. Sales rep region was not used because the question refers to customers in France."
+ },
+ "cost_usd": 0.00038204000000000005,
+ "duration_ms": 3973,
+ "wall_ms": 5815,
+ "attempts": 1,
+ "key": "82f4f6f83fe4edd7"
+}

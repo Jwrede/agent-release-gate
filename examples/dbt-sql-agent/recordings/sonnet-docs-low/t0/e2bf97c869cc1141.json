@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(COALESCE(SUM(l.net_amount), 0), 2) AS discontinued_revenue FROM marts.fct_order_lines AS l JOIN marts.fct_orders AS o ON o.order_id = l.order_id JOIN marts.dim_products AS p ON p.product_id = l.product_id WHERE o.is_revenue AND NOT p.is_active",
+  "explanation": "This sums line net amounts (after discounts, excluding shipping) in EUR for products with is_active = false, counting only completed orders. It covers all data from 2024-01-01 to 2025-12-31. \"Discontinued\" reflects each product's current flag, so sales made before a product was discontinued are included."
+ },
+ "cost_usd": 0.013526199999999999,
+ "duration_ms": 2798,
+ "wall_ms": 4318,
+ "attempts": 1,
+ "key": "e2bf97c869cc1141"
+}

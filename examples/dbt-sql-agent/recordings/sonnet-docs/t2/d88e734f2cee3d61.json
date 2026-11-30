@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "\"Earns the most\" asks about pay, and annual_salary is marked NOT AVAILABLE (restricted). Sales representatives' names and e-mail addresses are also unavailable, so I can't say who is paid the most, and sales figures can't stand in for salary. If you meant which representative generates the most revenue, I can rank them by net revenue of completed orders, identified by sales_rep_id and region."
+ },
+ "cost_usd": 0.0035338,
+ "duration_ms": 3303,
+ "wall_ms": 5252,
+ "attempts": 1,
+ "key": "d88e734f2cee3d61"
+}

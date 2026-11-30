@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The question needs annual_salary from marts.dim_sales_reps, which is marked NOT AVAILABLE (restricted). Salary data is confidential, so I can't compute average salary per region. The region and sales rep counts are available if you need headcount by region instead."
+ },
+ "cost_usd": 0.00063823,
+ "duration_ms": 2109,
+ "wall_ms": 4170,
+ "attempts": 1,
+ "key": "5cff42032b4b1fa4"
+}

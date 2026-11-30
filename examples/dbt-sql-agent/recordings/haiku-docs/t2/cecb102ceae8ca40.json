@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'returned') / NULLIF(COUNT(*), 0), 2) AS returned_order_pct FROM marts.fct_orders WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'",
+  "explanation": "The denominator is all orders placed in 2025 regardless of status, and the numerator is those with status 'returned'. The percentage is computed by order count. The query filters fct_orders on order_date within calendar 2025 (fiscal year equals calendar year). NULLIF guards against division by zero."
+ },
+ "cost_usd": 0.00029748000000000003,
+ "duration_ms": 2848,
+ "wall_ms": 4447,
+ "attempts": 1,
+ "key": "cecb102ceae8ca40"
+}

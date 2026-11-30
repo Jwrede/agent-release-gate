@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE LOWER(TRIM(method)) = 'card') / NULLIF(COUNT(*), 0), 2) AS card_payment_pct FROM marts.fct_payments;",
+  "explanation": "This counts every row in marts.fct_payments as one payment, with no status filter because the schema defines none for payments. The card share is the number of rows where method is 'card' (case- and whitespace-insensitive) divided by the total row count, times 100, rounded to 2 decimals. I have not inspected the distinct method values, so if card payments are recorded under a different label (e.g. 'credit_card'), the filter would need adjusting."
+ },
+ "cost_usd": 0.00030697,
+ "duration_ms": 3541,
+ "wall_ms": 5090,
+ "attempts": 1,
+ "key": "ac5566c620efc284"
+}

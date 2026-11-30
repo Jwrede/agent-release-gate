@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.method, ROUND(AVG(p.paid_at - o.order_date), 2) AS avg_days_to_pay\nFROM marts.fct_payments AS p\nJOIN marts.fct_orders AS o ON o.order_id = p.order_id\nGROUP BY p.method\nORDER BY p.method",
+  "explanation": "Days to pay is measured from the order date to the payment date (paid_at), averaged per payment for each method. An order paid in several instalments counts once for each payment, and the average is not weighted by amount. All recorded payments are included, whatever the order status. Unpaid orders are not reflected."
+ },
+ "cost_usd": 0.0085522,
+ "duration_ms": 3829,
+ "wall_ms": 6706,
+ "attempts": 1,
+ "key": "f843540363403a99"
+}

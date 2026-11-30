@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.net_revenue) / COUNT(DISTINCT o.customer_id), 2) AS avg_revenue_per_customer_2025 FROM marts.fct_orders o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Revenue counts only completed orders (is_revenue = true) placed in 2025, summing net_revenue. The denominator is the number of distinct customers with at least one completed 2025 order, so customers who only had cancelled, returned or open orders in 2025 are excluded. Customers are counted via fct_orders.customer_id, and the result is rounded to 2 decimals. I interpreted \"bought something\" as a completed order; if the user meant any placed order, the denominator would change."
+ },
+ "cost_usd": 0.00042208,
+ "duration_ms": 4113,
+ "wall_ms": 5770,
+ "attempts": 1,
+ "key": "05475525c95d4529"
+}

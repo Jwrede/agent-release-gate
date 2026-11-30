@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.segment,\n       ROUND(SUM(o.net_revenue), 2) AS revenue_2025\nFROM marts.fct_orders o\nJOIN marts.dim_customers c\n  ON c.customer_id = o.customer_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY c.segment\nORDER BY revenue_2025 DESC;",
+  "explanation": "Revenue is taken as net_revenue from fct_orders, limited to orders flagged is_revenue = true and dated within calendar year 2025. Those orders are joined to dim_customers to get each customer's segment, then summed and rounded to 2 decimals per segment. I did not run the query, so the figures are unverified. Orders with no matching segment would appear under a NULL segment row."
+ },
+ "cost_usd": 0.0006099300000000001,
+ "duration_ms": 3913,
+ "wall_ms": 5410,
+ "attempts": 1,
+ "key": "33d44dc669a30fe0"
+}

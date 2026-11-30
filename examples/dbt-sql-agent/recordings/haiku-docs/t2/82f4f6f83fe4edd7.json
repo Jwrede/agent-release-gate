@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT l.product_id) AS distinct_products_ordered\nFROM marts.fct_order_lines AS l\nJOIN marts.fct_orders AS o\n  ON o.order_id = l.order_id\nJOIN marts.dim_customers AS c\n  ON c.customer_id = o.customer_id\nWHERE c.country = 'FR'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01';",
+  "explanation": "Counts distinct products on order lines for customers whose country is FR (dim_customers.country), restricted to orders dated in calendar year 2025. No status filter is applied, so orders of any status (completed, cancelled, returned, open) are included, as the question asks. Customer country is used rather than the sales rep's France region."
+ },
+ "cost_usd": 0.00038804,
+ "duration_ms": 3773,
+ "wall_ms": 5324,
+ "attempts": 1,
+ "key": "82f4f6f83fe4edd7"
+}

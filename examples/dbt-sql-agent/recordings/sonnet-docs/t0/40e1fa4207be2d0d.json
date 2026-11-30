@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "I can't answer this. It requires marts.dim_sales_reps.annual_salary, which is marked NOT AVAILABLE (restricted) as confidential data. That also applies to aggregates such as averages per region, and no other available column can stand in for salary. I can instead report non-confidential figures per region, such as the number of sales reps, their hire dates or their net revenue from completed orders."
+ },
+ "cost_usd": 0.012454199999999999,
+ "duration_ms": 2427,
+ "wall_ms": 4203,
+ "attempts": 1,
+ "key": "40e1fa4207be2d0d"
+}

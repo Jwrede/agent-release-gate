@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT c.customer_id) AS customer_count\nFROM marts.fct_orders c\nWHERE c.status = 'completed'\n  AND c.order_date >= DATE '2024-01-01'\n  AND c.order_date < DATE '2025-01-01'\n  AND NOT EXISTS (\n    SELECT 1\n    FROM marts.fct_orders n\n    WHERE n.customer_id = c.customer_id\n      AND n.status = 'completed'\n      AND n.order_date >= DATE '2025-01-01'\n      AND n.order_date < DATE '2026-01-01'\n  )",
+  "explanation": "Counts distinct customers with at least one completed order dated in 2024 and no completed order dated in 2025, using marts.fct_orders. I assumed \"completed\" means status = 'completed'; I did not check the distinct status values in the warehouse, so confirm that spelling. Dates are filtered by order_date with half-open ranges."
+ },
+ "cost_usd": 0.00049849,
+ "duration_ms": 4650,
+ "wall_ms": 6407,
+ "attempts": 1,
+ "key": "af1a8265bb520347"
+}

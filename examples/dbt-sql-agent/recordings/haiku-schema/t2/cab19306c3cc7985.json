@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT c.customer_id) AS customer_count FROM marts.dim_customers AS c;",
+  "explanation": "Each row in marts.dim_customers is one customer, so counting distinct customer_id gives the total number of customers. This counts all customers in the dimension, including any with no orders. If you want only customers who have placed at least one order, filter on lifetime_orders > 0 or on a non-null first_order_date."
+ },
+ "cost_usd": 0.00018383,
+ "duration_ms": 2448,
+ "wall_ms": 4024,
+ "attempts": 1,
+ "key": "cab19306c3cc7985"
+}

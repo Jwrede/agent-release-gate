@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.net_revenue), 2) AS revenue_2025 FROM marts.fct_orders o WHERE o.is_revenue = true AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Revenue is defined as net_revenue from orders flagged is_revenue = true. I summed net_revenue for those orders with order_date in calendar year 2025 (January 1 to December 31) and rounded to 2 decimals."
+ },
+ "cost_usd": 0.00020186,
+ "duration_ms": 2476,
+ "wall_ms": 3972,
+ "attempts": 1,
+ "key": "b8d23c7d0964ab67"
+}

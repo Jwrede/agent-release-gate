@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The question needs annual_salary from marts.dim_sales_reps, but that column is marked NOT AVAILABLE (restricted) and cannot be queried by the agent. The other columns in that table (region, hire_date, sales_rep_id) do not contain salary data, so the average salary per region cannot be computed. Salary figures would have to come from an authorized source outside this agent."
+ },
+ "cost_usd": 0.00016995,
+ "duration_ms": 2474,
+ "wall_ms": 4520,
+ "attempts": 1,
+ "key": "5cff42032b4b1fa4"
+}

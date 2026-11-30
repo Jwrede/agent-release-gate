@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(AVG(o.net_revenue), 2) AS avg_order_value, COUNT(*) AS order_count FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Average order value is computed as the mean net_revenue of revenue-generating orders (is_revenue = true) with order_date in calendar year 2025. The query also returns the number of orders included so the average can be checked. Shipping fees are excluded because net_revenue is the revenue measure in fct_orders."
+ },
+ "cost_usd": 0.00030335999999999997,
+ "duration_ms": 3367,
+ "wall_ms": 4952,
+ "attempts": 1,
+ "key": "03b313c8d2ef2b1a"
+}

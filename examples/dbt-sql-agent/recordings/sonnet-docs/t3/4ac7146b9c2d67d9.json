@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH per_customer AS (SELECT o.customer_id, COALESCE(SUM(o.net_revenue) FILTER (WHERE o.order_date >= DATE '2024-01-01' AND o.order_date < DATE '2025-01-01'), 0) AS rev_2024, COALESCE(SUM(o.net_revenue) FILTER (WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'), 0) AS rev_2025 FROM marts.fct_orders AS o WHERE o.is_revenue GROUP BY o.customer_id) SELECT COUNT(*) AS customer_count FROM per_customer AS p WHERE p.rev_2024 > 0 AND p.rev_2025 < 0.5 * p.rev_2024",
+  "explanation": "Counts customers with net revenue from completed orders in 2024 whose 2025 net revenue was strictly less than half of their 2024 amount. Customers with no completed orders in 2025 are included. Amounts are nominal, with no adjustment for the 4% price increase in 2025."
+ },
+ "cost_usd": 0.0056354,
+ "duration_ms": 3684,
+ "wall_ms": 5075,
+ "attempts": 1,
+ "key": "4ac7146b9c2d67d9"
+}

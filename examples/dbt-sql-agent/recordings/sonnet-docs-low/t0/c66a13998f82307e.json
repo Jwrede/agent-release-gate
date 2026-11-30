@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT o.sales_rep_id, ROUND(SUM(o.net_revenue), 2) AS revenue FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY o.sales_rep_id ORDER BY revenue DESC, o.sales_rep_id LIMIT 3",
+  "explanation": "Revenue is the net revenue of completed orders (is_revenue) with an order date in 2025, excluding shipping. It is summed per sales representative's employee number (sales_rep_id), and the top three are returned. Ties are broken by employee number."
+ },
+ "cost_usd": 0.0135242,
+ "duration_ms": 2822,
+ "wall_ms": 6038,
+ "attempts": 1,
+ "key": "c66a13998f82307e"
+}

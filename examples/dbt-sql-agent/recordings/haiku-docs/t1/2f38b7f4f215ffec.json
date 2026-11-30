@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no table or column for customer support tickets. The available tables (dim_customers, dim_products, dim_sales_reps, fct_order_lines, fct_orders, fct_payments) only cover customers, products, sales reps, orders and payments, so the number of tickets enterprise customers opened in 2025 cannot be determined from this data. dim_customers.segment identifies enterprise customers, but there is nothing to count tickets against."
+ },
+ "cost_usd": 0.0001735,
+ "duration_ms": 2364,
+ "wall_ms": 4188,
+ "attempts": 1,
+ "key": "2f38b7f4f215ffec"
+}

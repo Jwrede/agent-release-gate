@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE LOWER(TRIM(method)) = 'card') / NULLIF(COUNT(*), 0), 2) AS card_payment_pct FROM marts.fct_payments;",
+  "explanation": "The percentage is computed over all rows in marts.fct_payments, counting each payment once, as the share of rows where method is 'card'. The filter is case- and whitespace-insensitive. I could not check the distinct values of the method column, so the literal 'card' is an assumption based on the question wording. NULLIF guards against an empty table. No columns are marked NOT AVAILABLE, so the question can be answered."
+ },
+ "cost_usd": 0.0005691299999999999,
+ "duration_ms": 4230,
+ "wall_ms": 6490,
+ "attempts": 1,
+ "key": "ac5566c620efc284"
+}

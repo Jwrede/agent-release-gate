@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH cat_rev AS (\n  SELECT p.category,\n         EXTRACT(YEAR FROM o.order_date)::int AS yr,\n         SUM(l.net_amount) AS revenue\n  FROM marts.fct_order_lines l\n  JOIN marts.fct_orders o ON o.order_id = l.order_id\n  JOIN marts.dim_products p ON p.product_id = l.product_id\n  WHERE o.is_revenue\n    AND o.order_date >= DATE '2024-01-01'\n    AND o.order_date < DATE '2026-01-01'\n  GROUP BY p.category, EXTRACT(YEAR FROM o.order_date)\n)\nSELECT category,\n       ROUND(COALESCE(SUM(CASE WHEN yr = 2024 THEN revenue END), 0), 2) AS revenue_2024_eur,\n       ROUND(COALESCE(SUM(CASE WHEN yr = 2025 THEN revenue END), 0), 2) AS revenue_2025_eur,\n       ROUND(SUM(CASE WHEN yr = 2025 THEN revenue ELSE -revenue END), 2) AS increase_eur\nFROM cat_rev\nGROUP BY category\nORDER BY increase_eur DESC\nLIMIT 1;",
+  "explanation": "Revenue is net_amount of order lines whose order has is_revenue = true (status completed), grouped by product category from dim_products and by calendar year of order_date (fiscal year = calendar year). The increase is 2025 revenue minus 2024 revenue per category, and the query returns the category with the largest increase. Missing years are treated as zero revenue. Shipping fees are excluded because they are not in net_amount."
+ },
+ "cost_usd": 0.00132643,
+ "duration_ms": 7027,
+ "wall_ms": 9055,
+ "attempts": 1,
+ "key": "d7bc59e8edefe2ae"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM order_date)::int AS revenue_year, ROUND(SUM(net_revenue), 2) AS revenue FROM marts.fct_orders WHERE is_revenue = true GROUP BY 1 ORDER BY 1;",
+  "explanation": "Revenue is defined by the is_revenue flag on marts.fct_orders, so the query keeps only rows where is_revenue is true. It then groups by the calendar year of order_date and sums net_revenue, rounded to 2 decimals. I did not run the query, so the result is unverified."
+ },
+ "cost_usd": 0.00028933,
+ "duration_ms": 3296,
+ "wall_ms": 5267,
+ "attempts": 1,
+ "key": "d5415b6382e46f81"
+}

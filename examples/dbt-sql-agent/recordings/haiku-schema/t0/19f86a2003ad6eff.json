@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT o.order_id) AS open_order_count\nFROM marts.fct_orders AS o\nWHERE LOWER(o.status) = 'open';",
+  "explanation": "The schema lists no definition of \"open,\" so this assumes open orders are those whose status is 'open'. The status values were not visible, so the literal 'open' is unverified and should be checked against the distinct values in marts.fct_orders.status before the count is trusted. The query counts distinct order_id to guard against duplicate rows. I did not run it, so no result is reported."
+ },
+ "cost_usd": 0.00063283,
+ "duration_ms": 4873,
+ "wall_ms": 6333,
+ "attempts": 1,
+ "key": "19f86a2003ad6eff"
+}

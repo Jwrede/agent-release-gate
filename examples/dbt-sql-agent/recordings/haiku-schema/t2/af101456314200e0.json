@@ -1,0 +1,18 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT o.sales_rep_id AS employee_number, ROUND(SUM(o.net_revenue), 2) AS revenue\nFROM marts.fct_orders o\nWHERE o.is_revenue\n  AND o.sales_rep_id IS NOT NULL\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY o.sales_rep_id\nORDER BY revenue DESC\nLIMIT 3;",
+  "explanation": "Revenue is defined as orders with is_revenue = true, summed as net_revenue from marts.fct_orders. Orders are filtered to order_date in calendar 2025, grouped by sales_rep_id (the employee number), and the top three are returned. Orders with no sales rep are excluded. Revenue is rounded to 2 decimals. If there is a tie for third place, more than three rows could be returned only if ties were included; LIMIT 3 keeps exactly three.",
+  "sql_null": "null"
+ },
+ "cost_usd": 0.00041506,
+ "duration_ms": 4032,
+ "wall_ms": 5668,
+ "attempts": 1,
+ "key": "af101456314200e0"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category, ROUND(SUM(l.net_amount), 2) AS revenue\nFROM marts.fct_order_lines AS l\nJOIN marts.fct_orders AS o ON o.order_id = l.order_id\nJOIN marts.dim_products AS p ON p.product_id = l.product_id\nWHERE o.is_revenue\nGROUP BY p.category\nORDER BY revenue DESC, p.category",
+  "explanation": "Revenue is the sum of line-level net_amount, counting only orders flagged is_revenue, grouped by product category over all dates and sorted highest first. I assumed net_amount is the line's revenue after discount, excluding shipping fees."
+ },
+ "cost_usd": 0.004219399999999999,
+ "duration_ms": 3351,
+ "wall_ms": 5055,
+ "attempts": 1,
+ "key": "83dd639e6d2ae7d2"
+}

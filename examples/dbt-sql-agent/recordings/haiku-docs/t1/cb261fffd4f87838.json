@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH rev_2025 AS (\n  SELECT customer_id, SUM(net_revenue) AS customer_revenue\n  FROM marts.fct_orders\n  WHERE is_revenue\n    AND order_date >= DATE '2025-01-01'\n    AND order_date < DATE '2026-01-01'\n  GROUP BY customer_id\n),\ntop10 AS (\n  SELECT customer_revenue\n  FROM rev_2025\n  ORDER BY customer_revenue DESC\n  LIMIT 10\n)\nSELECT\n  ROUND(100.0 * (SELECT SUM(customer_revenue) FROM top10)\n        / (SELECT SUM(customer_revenue) FROM rev_2025), 2) AS top10_share_of_2025_revenue_pct",
+  "explanation": "The query counts only completed orders (is_revenue = true) with order_date in 2025, using net_revenue. It sums 2025 revenue per customer, takes the ten largest customers by that amount, and divides their combined revenue by total 2025 revenue, expressed as a percentage rounded to 2 decimals. Customer ranking is based on 2025 revenue only."
+ },
+ "cost_usd": 0.00047904999999999996,
+ "duration_ms": 4756,
+ "wall_ms": 6770,
+ "attempts": 1,
+ "key": "cb261fffd4f87838"
+}

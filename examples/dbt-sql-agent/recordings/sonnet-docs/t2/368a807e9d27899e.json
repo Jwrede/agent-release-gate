@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(p.payment_id) AS late_invoice_payments FROM marts.fct_payments AS p JOIN marts.fct_orders AS o ON o.order_id = p.order_id WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' AND p.method = 'invoice' AND p.paid_at - o.order_date > 30",
+  "explanation": "Counts invoice payments for orders placed in 2025 where days to pay (paid_at - order_date) is more than 30. This is a question about payments rather than revenue, so there is no order status filter. Payments for returned orders are included."
+ },
+ "cost_usd": 0.0039663,
+ "duration_ms": 2870,
+ "wall_ms": 4358,
+ "attempts": 1,
+ "key": "368a807e9d27899e"
+}

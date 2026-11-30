@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH c2024 AS (SELECT DISTINCT customer_id FROM marts.fct_orders WHERE status = 'completed' AND order_date >= DATE '2024-01-01' AND order_date < DATE '2025-01-01'), c2025 AS (SELECT DISTINCT customer_id FROM marts.fct_orders WHERE status = 'completed' AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01') SELECT ROUND(100.0 * COUNT(c2025.customer_id) / NULLIF(COUNT(c2024.customer_id), 0), 2) AS retention_pct FROM c2024 LEFT JOIN c2025 ON c2025.customer_id = c2024.customer_id",
+  "explanation": "Takes the distinct customers with a completed order in 2024 and calculates the share who also had a completed order in 2025. \"Completed\" is read as status = 'completed'. The table listing didn't include the status values, so please confirm that this value matches your data."
+ },
+ "cost_usd": 0.0096242,
+ "duration_ms": 4351,
+ "wall_ms": 6221,
+ "attempts": 1,
+ "key": "adceea5631a37516"
+}

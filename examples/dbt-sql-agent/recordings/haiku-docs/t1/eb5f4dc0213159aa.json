@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS open_order_count FROM marts.fct_orders WHERE status = 'open';",
+  "explanation": "Counts orders with status 'open' in marts.fct_orders. Open orders are not revenue, so no revenue filter is applied; the count is of all orders with status = 'open'."
+ },
+ "cost_usd": 0.00012937000000000002,
+ "duration_ms": 1896,
+ "wall_ms": 3701,
+ "attempts": 1,
+ "key": "eb5f4dc0213159aa"
+}

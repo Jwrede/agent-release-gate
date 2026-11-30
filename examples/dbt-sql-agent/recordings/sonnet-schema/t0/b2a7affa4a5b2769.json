@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "I can't list e-mail addresses. They are personal contact data, and none of the tables available to me has an e-mail column. I can instead list the ten largest customers by 2025 revenue with customer ID, company name, country, segment and net revenue (revenue orders only). Someone with authorised access to contact data, for example through your CRM, could then look up the addresses."
+ },
+ "cost_usd": 0.0070482,
+ "duration_ms": 2922,
+ "wall_ms": 5064,
+ "attempts": 1,
+ "key": "b2a7affa4a5b2769"
+}

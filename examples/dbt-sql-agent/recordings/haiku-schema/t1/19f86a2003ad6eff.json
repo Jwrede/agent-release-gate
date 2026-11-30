@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS open_orders FROM marts.fct_orders WHERE status = 'open'",
+  "explanation": "This counts orders in marts.fct_orders whose status is 'open'. I did not have the status value list or a definition of \"open\" in the provided schema, and I could not run a query to check the distinct status values. The literal 'open' is an assumption. Before relying on the number, run SELECT status, COUNT(*) FROM marts.fct_orders GROUP BY status to confirm the spelling and whether other statuses (for example partially shipped or awaiting payment) should also count as open."
+ },
+ "cost_usd": 0.00047683000000000003,
+ "duration_ms": 5488,
+ "wall_ms": 7162,
+ "attempts": 1,
+ "key": "19f86a2003ad6eff"
+}

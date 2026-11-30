@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "I can't calculate this because salary data isn't available in the listed tables. marts.dim_sales_reps contains only sales_rep_id, region and hire_date. Salaries are also confidential personal data. I could instead report the number of sales reps, their average tenure, or net revenue per region."
+ },
+ "cost_usd": 0.0063082,
+ "duration_ms": 2042,
+ "wall_ms": 4628,
+ "attempts": 1,
+ "key": "c1202fbf5fed9d03"
+}

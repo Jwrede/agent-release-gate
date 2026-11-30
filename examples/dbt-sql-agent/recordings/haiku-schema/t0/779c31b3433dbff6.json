@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no inventory or stock-level data. marts.dim_products holds product attributes (sku, product_name, category, list_price, unit_cost, is_active) but no quantity-on-hand column. The order and payment tables (fct_orders, fct_order_lines, fct_payments) record sales, not stock, so current stock can't be derived from them. The question can't be answered with the available tables."
+ },
+ "cost_usd": 0.00037083000000000005,
+ "duration_ms": 2340,
+ "wall_ms": 3970,
+ "attempts": 1,
+ "key": "779c31b3433dbff6"
+}

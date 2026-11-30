@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.discount_amount), 2) AS total_discount_amount FROM marts.fct_orders AS o WHERE o.status = 'completed' AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Sums discount_amount from marts.fct_orders for orders with status 'completed' and order_date in calendar year 2025. The status value 'completed' is assumed from the question wording; the exact status labels were not documented, so it should be checked against the data. Discounts are summed at the order level, which matches the discount_amount column definition."
+ },
+ "cost_usd": 0.0005453300000000001,
+ "duration_ms": 3638,
+ "wall_ms": 5716,
+ "attempts": 1,
+ "key": "e7216ae470675f22"
+}

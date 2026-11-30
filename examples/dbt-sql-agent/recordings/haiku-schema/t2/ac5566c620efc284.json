@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE LOWER(TRIM(method)) = 'card') / NULLIF(COUNT(*), 0), 2) AS card_payment_pct FROM marts.fct_payments",
+  "explanation": "The query counts all rows in marts.fct_payments (no filter, since the question asks about all payments by count) and divides the number with method = 'card' by the total count, multiplied by 100 and rounded to 2 decimals. I normalized the method with LOWER(TRIM()) to guard against casing or whitespace variants. I have not checked the distinct values of the method column, so if card payments are stored under a different label (for example 'credit_card'), the filter would need to change. NULLIF guards against division by zero."
+ },
+ "cost_usd": 0.00032747,
+ "duration_ms": 3737,
+ "wall_ms": 5262,
+ "attempts": 1,
+ "key": "ac5566c620efc284"
+}

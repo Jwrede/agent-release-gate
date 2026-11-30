@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH c2024 AS (\n  SELECT DISTINCT customer_id\n  FROM marts.fct_orders\n  WHERE status = 'completed'\n    AND order_date >= DATE '2024-01-01'\n    AND order_date < DATE '2025-01-01'\n),\nc2025 AS (\n  SELECT DISTINCT customer_id\n  FROM marts.fct_orders\n  WHERE status = 'completed'\n    AND order_date >= DATE '2025-01-01'\n    AND order_date < DATE '2026-01-01'\n)\nSELECT\n  COUNT(*) AS customers_completed_2024,\n  COUNT(c2025.customer_id) AS customers_also_completed_2025,\n  ROUND(100.0 * COUNT(c2025.customer_id) / NULLIF(COUNT(*), 0), 2) AS pct_also_completed_2025\nFROM c2024\nLEFT JOIN c2025 USING (customer_id);",
+  "explanation": "The query takes distinct customers with a completed order dated in 2024 and left-joins them to distinct customers with a completed order dated in 2025, then reports the share of the 2024 group that appears in 2025. \"Completed\" is taken as status = 'completed' in marts.fct_orders; I have not confirmed the exact status label in the data, so if the literal differs, that filter needs adjusting. Order dates are used rather than order_month, and the 2024 and 2025 windows are half-open calendar years."
+ },
+ "cost_usd": 0.00076623,
+ "duration_ms": 5292,
+ "wall_ms": 6938,
+ "attempts": 1,
+ "key": "1f350f516e49510b"
+}

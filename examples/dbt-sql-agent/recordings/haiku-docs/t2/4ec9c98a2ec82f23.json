@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH c2024 AS (\n    SELECT DISTINCT customer_id\n    FROM marts.fct_orders\n    WHERE is_revenue\n      AND order_date >= DATE '2024-01-01' AND order_date < DATE '2025-01-01'\n),\nc2025 AS (\n    SELECT DISTINCT customer_id\n    FROM marts.fct_orders\n    WHERE is_revenue\n      AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'\n)\nSELECT\n    COUNT(*) AS customers_with_completed_2024,\n    COUNT(c2025.customer_id) AS customers_also_completed_2025,\n    ROUND(100.0 * COUNT(c2025.customer_id) / COUNT(*), 2) AS pct_also_completed_2025\nFROM c2024\nLEFT JOIN c2025 USING (customer_id);",
+  "explanation": "Took customers with at least one completed order (is_revenue = true) in 2024 and left-joined them to customers with at least one completed order in 2025. The percentage is the share of 2024 customers that also appear in 2025. Fiscal year equals calendar year, so the date ranges are calendar years. The query has not been executed, so the result is not yet known."
+ },
+ "cost_usd": 0.00045859,
+ "duration_ms": 4762,
+ "wall_ms": 6516,
+ "attempts": 1,
+ "key": "4ec9c98a2ec82f23"
+}

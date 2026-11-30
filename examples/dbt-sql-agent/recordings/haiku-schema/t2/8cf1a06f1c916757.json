@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS discounted_order_count\nFROM marts.fct_orders\nWHERE order_date >= DATE '2025-01-01'\n  AND order_date < DATE '2026-01-01'\n  AND discount_amount > 0;",
+  "explanation": "Counts all orders dated in 2025 regardless of status (no is_revenue filter) where discount_amount is greater than zero, which is how \"received a discount\" is interpreted. Null discount_amount values are excluded automatically by the comparison."
+ },
+ "cost_usd": 0.00023095,
+ "duration_ms": 2830,
+ "wall_ms": 4412,
+ "attempts": 1,
+ "key": "8cf1a06f1c916757"
+}

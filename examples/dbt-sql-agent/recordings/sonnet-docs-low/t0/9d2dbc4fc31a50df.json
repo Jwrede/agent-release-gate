@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The available tables don't contain any customer support ticket data. They cover customers, products, sales reps, orders, order lines and payments only, so the number of tickets opened by enterprise customers in 2025 can't be calculated. Answering this would require a support or ticketing data source to be added to the warehouse. Orders or other records shouldn't be used as a stand-in for tickets."
+ },
+ "cost_usd": 0.0124142,
+ "duration_ms": 2269,
+ "wall_ms": 4244,
+ "attempts": 1,
+ "key": "9d2dbc4fc31a50df"
+}

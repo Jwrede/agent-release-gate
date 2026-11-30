@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.method AS payment_method, ROUND(AVG(p.paid_at - o.order_date)::numeric, 2) AS avg_days_to_pay FROM marts.fct_payments p JOIN marts.fct_orders o ON o.order_id = p.order_id GROUP BY p.method ORDER BY p.method;",
+  "explanation": "Days to pay is defined as paid_at minus order_date for each payment. The query joins fct_payments to fct_orders on order_id, averages that difference per payment method, and rounds to 2 decimals. No status filter is applied because the payments table only holds payments for paid orders (completed and returned), so those are the correct population. The query has not been executed here."
+ },
+ "cost_usd": 0.0008314300000000002,
+ "duration_ms": 3674,
+ "wall_ms": 6136,
+ "attempts": 1,
+ "key": "31376326df829538"
+}

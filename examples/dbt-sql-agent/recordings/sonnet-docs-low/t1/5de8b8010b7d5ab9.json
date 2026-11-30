@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.country, ROUND(SUM(o.net_revenue), 2) AS revenue FROM marts.fct_orders AS o JOIN marts.dim_customers AS c ON c.customer_id = o.customer_id WHERE o.is_revenue AND c.segment = 'enterprise' AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY c.country ORDER BY revenue DESC",
+  "explanation": "Net revenue of completed orders (excluding shipping) placed in 2025 by enterprise customers, grouped by customer country, highest first. Amounts are in EUR."
+ },
+ "cost_usd": 0.0034649,
+ "duration_ms": 2815,
+ "wall_ms": 4594,
+ "attempts": 1,
+ "key": "5de8b8010b7d5ab9"
+}

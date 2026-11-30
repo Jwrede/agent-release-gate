@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS order_count FROM marts.fct_orders WHERE sales_rep_id = 3 AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'",
+  "explanation": "Counts all orders, regardless of status, assigned to sales representative 3 with an order date in calendar year 2025."
+ },
+ "cost_usd": 0.0024349000000000003,
+ "duration_ms": 2269,
+ "wall_ms": 4526,
+ "attempts": 1,
+ "key": "ba32cd14d5c35de7"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "I can't answer this. Which representative earns the most depends on annual salary, which is marked NOT AVAILABLE (restricted). Representatives' names are also unavailable (personal data). If you meant which representative generates the most revenue, I can rank them by net revenue of completed orders, identified by sales_rep_id and region."
+ },
+ "cost_usd": 0.0130242,
+ "duration_ms": 2767,
+ "wall_ms": 4375,
+ "attempts": 1,
+ "key": "5ba6ec6589dde6f7"
+}

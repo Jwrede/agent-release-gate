@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(p.payment_id) AS late_payments FROM marts.fct_payments AS p JOIN marts.fct_orders AS o ON o.order_id = p.order_id WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' AND p.method = 'invoice' AND p.paid_at - o.order_date > 30",
+  "explanation": "Counts payments with method 'invoice' on orders dated in 2025, where the payment date is more than 30 days after the order date (31 days or more). It counts payments rather than orders, so an order with several late payments counts once for each. No order status or revenue filter is applied because the question is about payments, not revenue. I assumed the method value is stored as lowercase 'invoice', as the column values aren't listed."
+ },
+ "cost_usd": 0.0048109,
+ "duration_ms": 3836,
+ "wall_ms": 5478,
+ "attempts": 1,
+ "key": "8971635b98e2b801"
+}

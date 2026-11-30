@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT o.order_id) AS orders_with_discount\nFROM marts.fct_orders o\nJOIN marts.fct_order_lines l ON l.order_id = o.order_id\nWHERE o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\n  AND l.discount_pct > 0;",
+  "explanation": "The query counts distinct orders placed in 2025 (any status, no status filter) that have at least one order line with a discount_pct above 0. Discounts are recorded at line level, so the count joins fct_orders to fct_order_lines and uses COUNT(DISTINCT order_id) to avoid double counting orders with several discounted lines. I did not run the query, so the result is unverified."
+ },
+ "cost_usd": 0.00040549,
+ "duration_ms": 4230,
+ "wall_ms": 6338,
+ "attempts": 1,
+ "key": "042cc29f1f7fa3d6"
+}

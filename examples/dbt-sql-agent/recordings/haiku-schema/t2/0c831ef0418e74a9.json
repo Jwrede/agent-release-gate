@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN l.discount_pct > 0 THEN l.net_amount ELSE 0 END) / NULLIF(SUM(l.net_amount), 0), 2) AS discounted_revenue_share_pct FROM marts.fct_order_lines l JOIN marts.fct_orders o ON o.order_id = l.order_id WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Revenue is defined by fct_orders.is_revenue = true, so I filtered orders to that flag and to order_date in calendar 2025. I joined to fct_order_lines to get line-level net_amount, which is the revenue component per line. Lines with discount_pct > 0 count as discounted. The share is the discounted line net_amount divided by total line net_amount, times 100, rounded to 2 decimals. I did not run the query; it is unverified against the data."
+ },
+ "cost_usd": 0.000524,
+ "duration_ms": 4812,
+ "wall_ms": 6287,
+ "attempts": 1,
+ "key": "0c831ef0418e74a9"
+}

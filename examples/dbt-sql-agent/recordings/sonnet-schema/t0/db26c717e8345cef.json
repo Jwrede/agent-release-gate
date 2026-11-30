@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND((percentile_cont(0.5) WITHIN GROUP (ORDER BY o.net_revenue))::numeric, 2) AS median_net_order_value FROM marts.fct_orders AS o WHERE o.status = 'completed' AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "This takes the median of net_revenue (net order value) across orders dated in 2025 with status 'completed'. I filtered on status because you asked for completed orders, not all revenue-counting orders (is_revenue). I assumed the status value is stored as lowercase 'completed'. The query has not been run."
+ },
+ "cost_usd": 0.0088722,
+ "duration_ms": 3564,
+ "wall_ms": 5222,
+ "attempts": 1,
+ "key": "db26c717e8345cef"
+}

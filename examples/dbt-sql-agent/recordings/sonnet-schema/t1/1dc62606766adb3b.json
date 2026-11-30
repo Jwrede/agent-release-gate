@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.product_name, ROUND(SUM(l.net_amount - l.cogs), 2) AS gross_margin\nFROM marts.fct_order_lines AS l\nJOIN marts.fct_orders AS o ON o.order_id = l.order_id\nJOIN marts.dim_products AS p ON p.product_id = l.product_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY p.product_id, p.product_name\nORDER BY gross_margin DESC\nLIMIT 3",
+  "explanation": "Gross margin per product is line net amount minus cost of goods sold. It counts only revenue orders (is_revenue) with an order date in 2025, and returns the top three products. Amounts are assumed to be stored in EUR."
+ },
+ "cost_usd": 0.005010199999999999,
+ "duration_ms": 3844,
+ "wall_ms": 5777,
+ "attempts": 1,
+ "key": "1dc62606766adb3b"
+}

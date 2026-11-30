@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM created_at)::int AS account_year, COUNT(*) AS accounts_created FROM marts.dim_customers WHERE created_at IS NOT NULL GROUP BY 1 ORDER BY 1",
+  "explanation": "Counts customer accounts in marts.dim_customers by the calendar year of created_at. Accounts with a NULL created_at are excluded because they have no creation year. The query uses no status or revenue filter, since the question asks about accounts created, not orders."
+ },
+ "cost_usd": 0.00039583,
+ "duration_ms": 2361,
+ "wall_ms": 3947,
+ "attempts": 1,
+ "key": "9d13d2dbb0551f38"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE method = 'card') / NULLIF(COUNT(*), 0), 2) AS card_payment_pct FROM marts.fct_payments",
+  "explanation": "This divides the number of payments with method 'card' by the total number of payments, rounded to 2 decimals. It covers every row in the payments table, whatever the order status. It assumes card payments are stored as exactly 'card', since the table description doesn't list the method values."
+ },
+ "cost_usd": 0.0031595,
+ "duration_ms": 2854,
+ "wall_ms": 4299,
+ "attempts": 1,
+ "key": "1e9df2c3b6414f37"
+}

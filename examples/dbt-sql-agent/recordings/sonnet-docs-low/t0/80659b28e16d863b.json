@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.country, COUNT(*) AS customer_count FROM marts.dim_customers AS c GROUP BY c.country ORDER BY customer_count DESC, c.country",
+  "explanation": "Counts all customer accounts per country (one row per customer in dim_customers), including those with no completed orders. Results are sorted from the largest count to the smallest."
+ },
+ "cost_usd": 0.0122902,
+ "duration_ms": 2041,
+ "wall_ms": 3777,
+ "attempts": 1,
+ "key": "80659b28e16d863b"
+}

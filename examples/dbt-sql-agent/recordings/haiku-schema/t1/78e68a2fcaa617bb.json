@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.gross_margin) / NULLIF(SUM(o.net_revenue), 0) * 100, 2) AS gross_margin_pct FROM marts.fct_orders o WHERE o.status = 'completed' AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Gross margin percent is computed as total gross_margin divided by total net_revenue for orders with status 'completed' and order_date in calendar year 2025, multiplied by 100 and rounded to 2 decimals. I assumed the status value is exactly 'completed' and that net_revenue is the correct denominator; I did not inspect the actual status values or column descriptions, so these should be confirmed against the warehouse documentation."
+ },
+ "cost_usd": 0.00037346,
+ "duration_ms": 4074,
+ "wall_ms": 5599,
+ "attempts": 1,
+ "key": "78e68a2fcaa617bb"
+}

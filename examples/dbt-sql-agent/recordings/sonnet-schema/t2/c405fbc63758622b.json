@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT country, COUNT(*) AS customer_count FROM marts.dim_customers GROUP BY country ORDER BY customer_count DESC, country",
+  "explanation": "Counts all customers in the customer dimension by country, including any who have never ordered. Results are sorted from the largest count to the smallest."
+ },
+ "cost_usd": 0.0020883000000000004,
+ "duration_ms": 2291,
+ "wall_ms": 5081,
+ "attempts": 1,
+ "key": "c405fbc63758622b"
+}

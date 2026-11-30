@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT sales_rep_id AS employee_number, ROUND(SUM(net_revenue), 2) AS revenue FROM marts.fct_orders WHERE is_revenue = true AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01' AND sales_rep_id IS NOT NULL GROUP BY sales_rep_id ORDER BY revenue DESC LIMIT 3;",
+  "explanation": "Revenue is taken from marts.fct_orders as net_revenue for orders flagged is_revenue = true with order_date in calendar 2025. Orders are grouped by sales_rep_id, which I treated as the employee number, and the top three by revenue are returned. Ties at third place are not included. The schema has no separate employee-number column, so that mapping is an assumption."
+ },
+ "cost_usd": 0.00042056,
+ "duration_ms": 4507,
+ "wall_ms": 6024,
+ "attempts": 1,
+ "key": "af101456314200e0"
+}

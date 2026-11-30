@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.product_id, p.product_name, SUM(l.quantity) AS units_sold\nFROM marts.fct_order_lines AS l\nJOIN marts.fct_orders AS o ON o.order_id = l.order_id\nJOIN marts.dim_products AS p ON p.product_id = l.product_id\nWHERE o.status = 'completed'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY p.product_id, p.product_name\nORDER BY units_sold DESC\nFETCH FIRST 1 ROWS WITH TIES",
+  "explanation": "This sums units per product across order lines for orders dated in 2025 and returns the top product, including any ties. I read \"completed orders\" as status = 'completed'. The schema provided doesn't list the status values, so check that this matches your data. If you meant all revenue-counting orders, filter on is_revenue instead."
+ },
+ "cost_usd": 0.005469099999999999,
+ "duration_ms": 3833,
+ "wall_ms": 5474,
+ "attempts": 1,
+ "key": "cb44f646b763c846"
+}

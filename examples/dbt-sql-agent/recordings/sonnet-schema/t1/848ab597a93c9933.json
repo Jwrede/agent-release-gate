@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse tables available here contain no marketing spend data. They cover customers, products, sales reps, orders, order lines and payments, so marketing cost per acquired customer for 2025 can't be calculated. Shipping fees, discounts and cost of goods sold are not marketing spend and shouldn't be used in its place.\n\nI can count customers acquired in 2025, for example those whose first_order_date in marts.dim_customers falls in 2025. If you provide the 2025 marketing spend total from finance or your marketing system, you can divide it by that count."
+ },
+ "cost_usd": 0.0029294,
+ "duration_ms": 2499,
+ "wall_ms": 4423,
+ "attempts": 1,
+ "key": "848ab597a93c9933"
+}

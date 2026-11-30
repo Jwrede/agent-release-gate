@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The available tables don't contain stock or inventory data. marts.dim_products has the SKU, name, category, list price, unit cost and active flag, but no quantity on hand. Order line quantities show what was ordered, not what is currently in stock, so they can't be used to work out the stock level of the ergonomic office chair. You would need an inventory or warehouse stock source to answer this."
+ },
+ "cost_usd": 0.0023591000000000003,
+ "duration_ms": 2094,
+ "wall_ms": 3772,
+ "attempts": 1,
+ "key": "8c44c0a26e7bfc9b"
+}

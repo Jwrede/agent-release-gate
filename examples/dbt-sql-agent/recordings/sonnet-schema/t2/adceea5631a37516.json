@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH c2024 AS (\n  SELECT DISTINCT o.customer_id\n  FROM marts.fct_orders AS o\n  WHERE o.status = 'completed'\n    AND o.order_date >= DATE '2024-01-01' AND o.order_date < DATE '2025-01-01'\n),\nc2025 AS (\n  SELECT DISTINCT o.customer_id\n  FROM marts.fct_orders AS o\n  WHERE o.status = 'completed'\n    AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'\n)\nSELECT ROUND(100.0 * COUNT(c2025.customer_id) / NULLIF(COUNT(c2024.customer_id), 0), 2) AS retention_pct\nFROM c2024\nLEFT JOIN c2025 ON c2025.customer_id = c2024.customer_id",
+  "explanation": "The query takes the distinct customers with a completed order in 2024 and returns the percentage who also had a completed order in 2025. I read \"completed order\" as status = 'completed'. The table listing doesn't show the possible status values, so please confirm that this value matches your data. If you meant all revenue-counting orders, filter on is_revenue instead."
+ },
+ "cost_usd": 0.0061202999999999995,
+ "duration_ms": 4707,
+ "wall_ms": 7151,
+ "attempts": 1,
+ "key": "adceea5631a37516"
+}

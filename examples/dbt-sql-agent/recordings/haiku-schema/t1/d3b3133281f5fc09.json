@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH yearly AS (\n  SELECT EXTRACT(YEAR FROM order_date)::int AS order_year,\n         SUM(net_revenue) AS revenue\n  FROM marts.fct_orders\n  WHERE is_revenue\n    AND EXTRACT(YEAR FROM order_date) IN (2024, 2025)\n  GROUP BY 1\n)\nSELECT ROUND(MAX(CASE WHEN order_year = 2024 THEN revenue END), 2) AS revenue_2024,\n       ROUND(MAX(CASE WHEN order_year = 2025 THEN revenue END), 2) AS revenue_2025,\n       ROUND((MAX(CASE WHEN order_year = 2025 THEN revenue END) - MAX(CASE WHEN order_year = 2024 THEN revenue END))\n             / MAX(CASE WHEN order_year = 2024 THEN revenue END) * 100, 2) AS revenue_growth_pct\nFROM yearly;",
+  "explanation": "Revenue is defined by fct_orders.is_revenue = true, using net_revenue and grouped by the calendar year of order_date. The query compares 2025 against 2024 and returns the percentage growth rounded to 2 decimals. It has not been run, so the result is not yet known."
+ },
+ "cost_usd": 0.00048996,
+ "duration_ms": 4470,
+ "wall_ms": 6211,
+ "attempts": 1,
+ "key": "d3b3133281f5fc09"
+}

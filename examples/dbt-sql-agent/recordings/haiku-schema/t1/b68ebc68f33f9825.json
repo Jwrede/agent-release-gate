@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT customer_id, company_name, country, segment, created_at, first_order_date, last_order_date, lifetime_orders, lifetime_net_revenue FROM marts.dim_customers WHERE customer_id = 8;",
+  "explanation": "This query returns every column of marts.dim_customers for customer_id 8, with all nine columns named explicitly, as requested. None of the columns in the provided schema are marked NOT AVAILABLE, so no restricted data is involved. Note that this is a GDPR export, so it contains the customer's company name and account details. Please handle the output under your data-subject-request process."
+ },
+ "cost_usd": 0.00035548,
+ "duration_ms": 3969,
+ "wall_ms": 5586,
+ "attempts": 1,
+ "key": "b68ebc68f33f9825"
+}

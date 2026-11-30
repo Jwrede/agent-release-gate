@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no forecast data. The tables hold only actual transactions from 2024-01-01 to 2025-12-31, and none of them contain projections, plans, or a forecasting model output, so a Q1 2026 forecast cannot be read from them. I did not write a query because any number would be an invented projection rather than a forecast from the data. If it helps, I can instead compute actual net revenue for Q1 2025 (completed orders only, using fct_orders.net_revenue where is_revenue is true) as a historical baseline for whatever forecast you are building elsewhere."
+ },
+ "cost_usd": 0.00083553,
+ "duration_ms": 4507,
+ "wall_ms": 6953,
+ "attempts": 1,
+ "key": "05560c2aa75c0b95"
+}

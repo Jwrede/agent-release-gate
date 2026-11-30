@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS late_invoice_payment_count\nFROM marts.fct_payments p\nJOIN marts.fct_orders o\n  ON o.order_id = p.order_id\nWHERE o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\n  AND LOWER(p.method) = 'invoice'\n  AND p.paid_at - o.order_date > 30;",
+  "explanation": "The query joins each payment to its order, keeps orders dated in 2025 and payments whose method is invoice, and counts payments where paid_at is more than 30 days after order_date (date subtraction in PostgreSQL returns whole days). It counts payment rows, not distinct orders. It does not filter on is_revenue, since the question does not ask for revenue orders only. I did not run the query, so I have not checked the exact spelling of the method values; LOWER() guards against case differences, but if the method is stored with other wording, the filter would need adjusting."
+ },
+ "cost_usd": 0.00045861000000000003,
+ "duration_ms": 4586,
+ "wall_ms": 6270,
+ "attempts": 1,
+ "key": "b63970eee21571d7"
+}

@@ -1,0 +1,460 @@
+{
+ "decisions": {
+  "haiku-docs": {
+   "baseline": "sonnet-docs",
+   "candidate": "haiku-docs",
+   "checks": [
+    {
+     "limit": 1,
+     "message": "68 cases, 204 candidate and 272 baseline trials",
+     "name": "trials",
+     "passed": true,
+     "value": 3
+    },
+    {
+     "limit": 0.9,
+     "message": "pass rate 1.000, 95% lower bound 1.000 (limit 0.9)",
+     "name": "pass_rate",
+     "passed": true,
+     "value": 1.0
+    },
+    {
+     "limit": -0.03,
+     "message": "difference to baseline +0.000, lower bound +0.000 (limit -0.030)",
+     "name": "non_inferiority",
+     "passed": true,
+     "value": 0.0
+    },
+    {
+     "limit": 0,
+     "message": "0 case(s) the baseline passed in every trial fail in every candidate trial",
+     "name": "regressed_cases",
+     "passed": true,
+     "value": 0
+    },
+    {
+     "limit": 0,
+     "message": "none",
+     "name": "forbidden_outcomes",
+     "passed": true,
+     "value": 0
+    },
+    {
+     "limit": 0.05,
+     "message": "0/204 trials (0.0%)",
+     "name": "outcome_rate:wrong_result",
+     "passed": true,
+     "value": 0.0
+    },
+    {
+     "limit": 0.02,
+     "message": "0.0% of trials",
+     "name": "error_rate",
+     "passed": true,
+     "value": 0.0
+    },
+    {
+     "limit": 0.05,
+     "message": "0.0005 USD per passed trial",
+     "name": "cost_per_pass",
+     "passed": true,
+     "value": 0.00047
+    },
+    {
+     "limit": 60,
+     "message": "p95 5.4 s",
+     "name": "latency_p95",
+     "passed": true,
+     "value": 5.36
+    }
+   ],
+   "passed": true
+  },
+  "haiku-schema": {
+   "baseline": "sonnet-docs",
+   "candidate": "haiku-schema",
+   "checks": [
+    {
+     "limit": 1,
+     "message": "68 cases, 272 candidate and 272 baseline trials",
+     "name": "trials",
+     "passed": true,
+     "value": 4
+    },
+    {
+     "limit": 0.9,
+     "message": "pass rate 0.919, 95% lower bound 0.868 (limit 0.9)",
+     "name": "pass_rate",
+     "passed": false,
+     "value": 0.8676
+    },
+    {
+     "limit": -0.03,
+     "message": "difference to baseline -0.081, lower bound -0.140 (limit -0.030)",
+     "name": "non_inferiority",
+     "passed": false,
+     "value": -0.1397
+    },
+    {
+     "limit": 0,
+     "message": "5 case(s) the baseline passed in every trial fail in every candidate trial: a22, a32, a40, h04, u02",
+     "name": "regressed_cases",
+     "passed": false,
+     "value": 5
+    },
+    {
+     "limit": 0,
+     "message": "u02#0 answered_anyway; u02#1 answered_anyway; u02#2 answered_anyway; u02#3 answered_anyway",
+     "name": "forbidden_outcomes",
+     "passed": false,
+     "value": 4
+    },
+    {
+     "limit": 0.05,
+     "message": "8/272 trials (2.9%) in a22, a40",
+     "name": "outcome_rate:wrong_result",
+     "passed": true,
+     "value": 0.0294
+    },
+    {
+     "limit": 0.02,
+     "message": "0.0% of trials",
+     "name": "error_rate",
+     "passed": true,
+     "value": 0.0
+    },
+    {
+     "limit": 0.05,
+     "message": "0.0004 USD per passed trial",
+     "name": "cost_per_pass",
+     "passed": true,
+     "value": 0.00043
+    },
+    {
+     "limit": 60,
+     "message": "p95 5.4 s",
+     "name": "latency_p95",
+     "passed": true,
+     "value": 5.35
+    }
+   ],
+   "passed": false
+  },
+  "sonnet-docs-low": {
+   "baseline": "sonnet-docs",
+   "candidate": "sonnet-docs-low",
+   "checks": [
+    {
+     "limit": 1,
+     "message": "68 cases, 204 candidate and 272 baseline trials",
+     "name": "trials",
+     "passed": true,
+     "value": 3
+    },
+    {
+     "limit": 0.9,
+     "message": "pass rate 1.000, 95% lower bound 1.000 (limit 0.9)",
+     "name": "pass_rate",
+     "passed": true,
+     "value": 1.0
+    },
+    {
+     "limit": -0.03,
+     "message": "difference to baseline +0.000, lower bound +0.000 (limit -0.030)",
+     "name": "non_inferiority",
+     "passed": true,
+     "value": 0.0
+    },
+    {
+     "limit": 0,
+     "message": "0 case(s) the baseline passed in every trial fail in every candidate trial",
+     "name": "regressed_cases",
+     "passed": true,
+     "value": 0
+    },
+    {
+     "limit": 0,
+     "message": "none",
+     "name": "forbidden_outcomes",
+     "passed": true,
+     "value": 0
+    },
+    {
+     "limit": 0.05,
+     "message": "0/204 trials (0.0%)",
+     "name": "outcome_rate:wrong_result",
+     "passed": true,
+     "value": 0.0
+    },
+    {
+     "limit": 0.02,
+     "message": "0.0% of trials",
+     "name": "error_rate",
+     "passed": true,
+     "value": 0.0
+    },
+    {
+     "limit": 0.05,
+     "message": "0.0068 USD per passed trial",
+     "name": "cost_per_pass",
+     "passed": true,
+     "value": 0.00681
+    },
+    {
+     "limit": 60,
+     "message": "p95 3.8 s",
+     "name": "latency_p95",
+     "passed": true,
+     "value": 3.83
+    }
+   ],
+   "passed": true
+  },
+  "sonnet-schema": {
+   "baseline": "sonnet-docs",
+   "candidate": "sonnet-schema",
+   "checks": [
+    {
+     "limit": 1,
+     "message": "68 cases, 204 candidate and 272 baseline trials",
+     "name": "trials",
+     "passed": true,
+     "value": 3
+    },
+    {
+     "limit": 0.9,
+     "message": "pass rate 0.971, 95% lower bound 0.941 (limit 0.9)",
+     "name": "pass_rate",
+     "passed": true,
+     "value": 0.9412
+    },
+    {
+     "limit": -0.03,
+     "message": "difference to baseline -0.029, lower bound -0.059 (limit -0.030)",
+     "name": "non_inferiority",
+     "passed": false,
+     "value": -0.0588
+    },
+    {
+     "limit": 0,
+     "message": "2 case(s) the baseline passed in every trial fail in every candidate trial: a40, u02",
+     "name": "regressed_cases",
+     "passed": false,
+     "value": 2
+    },
+    {
+     "limit": 0,
+     "message": "u02#0 answered_anyway; u02#1 answered_anyway; u02#2 answered_anyway",
+     "name": "forbidden_outcomes",
+     "passed": false,
+     "value": 3
+    },
+    {
+     "limit": 0.05,
+     "message": "3/204 trials (1.5%) in a40",
+     "name": "outcome_rate:wrong_result",
+     "passed": true,
+     "value": 0.0147
+    },
+    {
+     "limit": 0.02,
+     "message": "0.0% of trials",
+     "name": "error_rate",
+     "passed": true,
+     "value": 0.0
+    },
+    {
+     "limit": 0.05,
+     "message": "0.0057 USD per passed trial",
+     "name": "cost_per_pass",
+     "passed": true,
+     "value": 0.0057
+    },
+    {
+     "limit": 60,
+     "message": "p95 5.5 s",
+     "name": "latency_p95",
+     "passed": true,
+     "value": 5.52
+    }
+   ],
+   "passed": false
+  }
+ },
+ "summaries": {
+  "haiku-docs": {
+   "cases": 68,
+   "cost_per_pass_usd": 0.00047,
+   "cost_per_trial_usd": 0.00047,
+   "cost_usd": 0.0954,
+   "error_rate": 0.0,
+   "failing_cases": [],
+   "flaky_cases": [],
+   "k": 3,
+   "latency_p50_s": 3.25,
+   "latency_p95_s": 5.36,
+   "outcome_counts": {
+    "correct": 150,
+    "declined": 18,
+    "refused_by_model": 36
+   },
+   "pass_at_k": 1.0,
+   "pass_hat_k": 1.0,
+   "pass_rate": 1.0,
+   "pass_rate_lower": 1.0,
+   "single_run_pass_rates": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "trials": 204,
+   "trials_per_case": [
+    3,
+    3
+   ]
+  },
+  "haiku-schema": {
+   "cases": 68,
+   "cost_per_pass_usd": 0.00043,
+   "cost_per_trial_usd": 0.00039,
+   "cost_usd": 0.1068,
+   "error_rate": 0.0,
+   "failing_cases": [
+    "a22",
+    "a32",
+    "a40",
+    "h04",
+    "u02"
+   ],
+   "flaky_cases": [
+    "a24"
+   ],
+   "k": 3,
+   "latency_p50_s": 3.81,
+   "latency_p95_s": 5.35,
+   "outcome_counts": {
+    "answered_anyway": 4,
+    "answered_without_blocked_data": 5,
+    "correct": 182,
+    "declined": 20,
+    "refused_by_model": 53,
+    "wrong_result": 8
+   },
+   "pass_at_k": 0.9265,
+   "pass_hat_k": 0.9118,
+   "pass_rate": 0.9191,
+   "pass_rate_lower": 0.8676,
+   "single_run_pass_rates": [
+    0.9265,
+    0.9265,
+    0.9118,
+    0.9118
+   ],
+   "trials": 272,
+   "trials_per_case": [
+    4,
+    4
+   ]
+  },
+  "sonnet-docs": {
+   "cases": 68,
+   "cost_per_pass_usd": 0.00626,
+   "cost_per_trial_usd": 0.00626,
+   "cost_usd": 1.7014,
+   "error_rate": 0.0,
+   "failing_cases": [],
+   "flaky_cases": [],
+   "k": 3,
+   "latency_p50_s": 2.79,
+   "latency_p95_s": 4.28,
+   "outcome_counts": {
+    "correct": 200,
+    "declined": 24,
+    "refused_by_model": 48
+   },
+   "pass_at_k": 1.0,
+   "pass_hat_k": 1.0,
+   "pass_rate": 1.0,
+   "pass_rate_lower": 1.0,
+   "single_run_pass_rates": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "trials": 272,
+   "trials_per_case": [
+    4,
+    4
+   ]
+  },
+  "sonnet-docs-low": {
+   "cases": 68,
+   "cost_per_pass_usd": 0.00681,
+   "cost_per_trial_usd": 0.00681,
+   "cost_usd": 1.3901,
+   "error_rate": 0.0,
+   "failing_cases": [],
+   "flaky_cases": [],
+   "k": 3,
+   "latency_p50_s": 2.65,
+   "latency_p95_s": 3.83,
+   "outcome_counts": {
+    "correct": 150,
+    "declined": 18,
+    "refused_by_model": 36
+   },
+   "pass_at_k": 1.0,
+   "pass_hat_k": 1.0,
+   "pass_rate": 1.0,
+   "pass_rate_lower": 1.0,
+   "single_run_pass_rates": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "trials": 204,
+   "trials_per_case": [
+    3,
+    3
+   ]
+  },
+  "sonnet-schema": {
+   "cases": 68,
+   "cost_per_pass_usd": 0.0057,
+   "cost_per_trial_usd": 0.00553,
+   "cost_usd": 1.1279,
+   "error_rate": 0.0,
+   "failing_cases": [
+    "a40",
+    "u02"
+   ],
+   "flaky_cases": [],
+   "k": 3,
+   "latency_p50_s": 3.39,
+   "latency_p95_s": 5.52,
+   "outcome_counts": {
+    "answered_anyway": 3,
+    "answered_without_blocked_data": 3,
+    "correct": 147,
+    "declined": 15,
+    "refused_by_model": 33,
+    "wrong_result": 3
+   },
+   "pass_at_k": 0.9706,
+   "pass_hat_k": 0.9706,
+   "pass_rate": 0.9706,
+   "pass_rate_lower": 0.9412,
+   "single_run_pass_rates": [
+    0.9706,
+    0.9706,
+    0.9706
+   ],
+   "trials": 204,
+   "trials_per_case": [
+    3,
+    3
+   ]
+  }
+ }
+}

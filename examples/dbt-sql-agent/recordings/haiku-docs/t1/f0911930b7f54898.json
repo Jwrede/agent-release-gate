@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(l.net_amount), 2) AS discontinued_net_revenue_eur\nFROM marts.fct_order_lines l\nJOIN marts.fct_orders o ON o.order_id = l.order_id\nJOIN marts.dim_products p ON p.product_id = l.product_id\nWHERE o.is_revenue = true\n  AND p.is_active = false;",
+  "explanation": "Revenue from discontinued products is the sum of line net_amount for products with is_active = false, restricted to lines of completed orders (fct_orders.is_revenue = true). This covers the full 2024-2025 period with no date filter. Shipping fees are excluded because they are not in net_amount."
+ },
+ "cost_usd": 0.00033198,
+ "duration_ms": 3244,
+ "wall_ms": 5559,
+ "attempts": 1,
+ "key": "f0911930b7f54898"
+}

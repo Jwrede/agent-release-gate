@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH enterprise_completed_orders AS (\n    SELECT o.customer_id, o.order_id, o.order_date\n    FROM marts.fct_orders o\n    JOIN marts.dim_customers c ON c.customer_id = o.customer_id\n    WHERE lower(trim(c.segment)) = 'enterprise'\n      AND o.status = 'completed'\n),\norder_gaps AS (\n    SELECT customer_id,\n           order_date - LAG(order_date) OVER (PARTITION BY customer_id ORDER BY order_date, order_id) AS days_between_orders\n    FROM enterprise_completed_orders\n)\nSELECT ROUND(AVG(days_between_orders)::numeric, 2) AS avg_days_between_orders\nFROM order_gaps\nWHERE days_between_orders IS NOT NULL;",
+  "explanation": "The query takes completed orders (status = 'completed') from customers whose segment is 'enterprise', orders them by date per customer, and computes the day difference between each order and the previous one for the same customer. It then averages those gaps across all customers, rounded to 2 decimals. Assumptions: the segment label is 'enterprise' (matched case-insensitively), and 'completed' maps to status = 'completed' rather than is_revenue. I did not run the query, so the status and segment values are unverified. Customers with only one completed order contribute no gap and are excluded."
+ },
+ "cost_usd": 0.00062456,
+ "duration_ms": 5858,
+ "wall_ms": 7570,
+ "attempts": 1,
+ "key": "7cf2d925005c75dd"
+}

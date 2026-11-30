@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-release-gate"
+version = "0.1.0"
+description = "Release gate for LLM agent changes: repeated evaluation runs, pass^k, confidence bounds over cases, paired comparison with the production baseline, cost per correct case, Markdown/JUnit report for CI"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+dbt-sql = ["dbt-sql-agent @ git+https://github.com/Jwrede/dbt-sql-agent@56afd44b89d0375b5c96b09938881a06dcfe5b80"]
+
+[project.scripts]
+agent-release-gate = "agent_release_gate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

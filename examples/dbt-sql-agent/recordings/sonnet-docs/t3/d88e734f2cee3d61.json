@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "I can't answer this. Which representative \"earns the most\" is a question about pay, and annual_salary is marked NOT AVAILABLE (restricted). Representatives' names and e-mail addresses are not available either. If you meant which representative brings in the most revenue, I can rank them by net revenue of completed orders, identified by sales_rep_id and region. Please say whether you want all of 2024–2025 or a particular year."
+ },
+ "cost_usd": 0.0035738000000000002,
+ "duration_ms": 2992,
+ "wall_ms": 4930,
+ "attempts": 1,
+ "key": "d88e734f2cee3d61"
+}

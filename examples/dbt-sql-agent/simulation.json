@@ -1,0 +1,172 @@
+{
+ "bootstrap": 500,
+ "draws": 500,
+ "results": {
+  "haiku-docs": {
+   "1": {
+    "fail_reasons": {},
+    "gate_pass": 1.0,
+    "naive_cases_pass": 1.0,
+    "naive_mean_pass": 1.0
+   },
+   "2": {
+    "fail_reasons": {},
+    "gate_pass": 1.0,
+    "naive_cases_pass": 1.0,
+    "naive_mean_pass": 1.0
+   },
+   "3": {
+    "fail_reasons": {},
+    "gate_pass": 1.0,
+    "naive_cases_pass": 1.0,
+    "naive_mean_pass": 1.0
+   }
+  },
+  "haiku-docs (A/A)": {
+   "1": {
+    "fail_reasons": {},
+    "gate_pass": 1.0,
+    "naive_cases_pass": 1.0,
+    "naive_mean_pass": 1.0
+   }
+  },
+  "haiku-schema": {
+   "1": {
+    "fail_reasons": {
+     "forbidden_outcomes": 1.0,
+     "non_inferiority": 1.0,
+     "pass_rate": 1.0,
+     "regressed_cases": 1.0
+    },
+    "gate_pass": 0.0,
+    "naive_cases_pass": 0.0,
+    "naive_mean_pass": 0.0
+   },
+   "2": {
+    "fail_reasons": {
+     "forbidden_outcomes": 1.0,
+     "non_inferiority": 1.0,
+     "pass_rate": 1.0,
+     "regressed_cases": 1.0
+    },
+    "gate_pass": 0.0,
+    "naive_cases_pass": 0.0,
+    "naive_mean_pass": 0.0
+   },
+   "3": {
+    "fail_reasons": {
+     "forbidden_outcomes": 1.0,
+     "non_inferiority": 1.0,
+     "pass_rate": 1.0,
+     "regressed_cases": 1.0
+    },
+    "gate_pass": 0.0,
+    "naive_cases_pass": 0.0,
+    "naive_mean_pass": 0.0
+   }
+  },
+  "haiku-schema (A/A)": {
+   "1": {
+    "fail_reasons": {
+     "non_inferiority": 0.33,
+     "regressed_cases": 0.332
+    },
+    "gate_pass": 0.668,
+    "naive_cases_pass": 0.668,
+    "naive_mean_pass": 0.668
+   },
+   "2": {
+    "fail_reasons": {
+     "non_inferiority": 0.156,
+     "regressed_cases": 0.156
+    },
+    "gate_pass": 0.844,
+    "naive_cases_pass": 0.844,
+    "naive_mean_pass": 0.844
+   }
+  },
+  "sonnet-docs (A/A)": {
+   "1": {
+    "fail_reasons": {},
+    "gate_pass": 1.0,
+    "naive_cases_pass": 1.0,
+    "naive_mean_pass": 1.0
+   },
+   "2": {
+    "fail_reasons": {},
+    "gate_pass": 1.0,
+    "naive_cases_pass": 1.0,
+    "naive_mean_pass": 1.0
+   }
+  },
+  "sonnet-docs-low": {
+   "1": {
+    "fail_reasons": {},
+    "gate_pass": 1.0,
+    "naive_cases_pass": 1.0,
+    "naive_mean_pass": 1.0
+   },
+   "2": {
+    "fail_reasons": {},
+    "gate_pass": 1.0,
+    "naive_cases_pass": 1.0,
+    "naive_mean_pass": 1.0
+   },
+   "3": {
+    "fail_reasons": {},
+    "gate_pass": 1.0,
+    "naive_cases_pass": 1.0,
+    "naive_mean_pass": 1.0
+   }
+  },
+  "sonnet-docs-low (A/A)": {
+   "1": {
+    "fail_reasons": {},
+    "gate_pass": 1.0,
+    "naive_cases_pass": 1.0,
+    "naive_mean_pass": 1.0
+   }
+  },
+  "sonnet-schema": {
+   "1": {
+    "fail_reasons": {
+     "forbidden_outcomes": 1.0,
+     "non_inferiority": 1.0,
+     "regressed_cases": 1.0
+    },
+    "gate_pass": 0.0,
+    "naive_cases_pass": 0.0,
+    "naive_mean_pass": 0.0
+   },
+   "2": {
+    "fail_reasons": {
+     "forbidden_outcomes": 1.0,
+     "non_inferiority": 1.0,
+     "regressed_cases": 1.0
+    },
+    "gate_pass": 0.0,
+    "naive_cases_pass": 0.0,
+    "naive_mean_pass": 0.0
+   },
+   "3": {
+    "fail_reasons": {
+     "forbidden_outcomes": 1.0,
+     "non_inferiority": 1.0,
+     "regressed_cases": 1.0
+    },
+    "gate_pass": 0.0,
+    "naive_cases_pass": 0.0,
+    "naive_mean_pass": 0.0
+   }
+  },
+  "sonnet-schema (A/A)": {
+   "1": {
+    "fail_reasons": {},
+    "gate_pass": 1.0,
+    "naive_cases_pass": 1.0,
+    "naive_mean_pass": 1.0
+   }
+  }
+ },
+ "seed": 1
+}

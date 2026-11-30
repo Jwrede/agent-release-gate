@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.country AS country, ROUND(SUM(o.net_revenue), 2) AS revenue FROM marts.fct_orders o JOIN marts.dim_customers c ON c.customer_id = o.customer_id WHERE o.is_revenue = true AND LOWER(c.segment) = 'enterprise' AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY c.country ORDER BY revenue DESC",
+  "explanation": "Revenue is defined as fct_orders rows with is_revenue = true, summing net_revenue. Enterprise customers are identified via dim_customers.segment (matched case-insensitively, since the exact stored casing isn't documented). The period is calendar 2025 by order_date. Results are grouped by customer country, rounded to 2 decimals, and sorted highest first. If the segment value is stored differently (e.g., 'Enterprise' with other wording), the filter may need adjusting."
+ },
+ "cost_usd": 0.00030097,
+ "duration_ms": 4223,
+ "wall_ms": 5832,
+ "attempts": 1,
+ "key": "34f189e467cb0ecd"
+}

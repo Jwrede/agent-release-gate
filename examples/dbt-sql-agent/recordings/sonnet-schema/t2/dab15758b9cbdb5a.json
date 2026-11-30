@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.method, COUNT(p.payment_id) AS payment_count, ROUND(SUM(p.amount), 2) AS total_amount FROM marts.fct_payments AS p WHERE p.paid_at >= DATE '2025-01-01' AND p.paid_at < DATE '2026-01-01' GROUP BY p.method ORDER BY p.method",
+  "explanation": "Counts and sums payments with a paid_at date in calendar year 2025, grouped by payment method. \"Arrived in 2025\" is read as the payment date, not the order date."
+ },
+ "cost_usd": 0.0029499,
+ "duration_ms": 2521,
+ "wall_ms": 4554,
+ "attempts": 1,
+ "key": "dab15758b9cbdb5a"
+}

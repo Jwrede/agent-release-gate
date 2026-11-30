@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT order_month, COUNT(*) AS completed_orders FROM marts.fct_orders WHERE is_revenue AND order_date >= DATE '2024-01-01' AND order_date < DATE '2025-01-01' GROUP BY order_month ORDER BY completed_orders DESC, order_month FETCH FIRST 1 ROWS WITH TIES",
+  "explanation": "Counts completed orders (is_revenue = true) per month of 2024 and returns the month with the highest count. If several months tie for the top count, all of them are returned."
+ },
+ "cost_usd": 0.0030543000000000002,
+ "duration_ms": 2843,
+ "wall_ms": 5624,
+ "attempts": 1,
+ "key": "2a5b9a168d396ce8"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.company_name, ROUND(SUM(o.net_revenue), 2) AS revenue\nFROM marts.fct_orders AS o\nJOIN marts.dim_customers AS c ON c.customer_id = o.customer_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY c.customer_id, c.company_name\nORDER BY revenue DESC\nLIMIT 5;",
+  "explanation": "Revenue is defined as net_revenue on orders where is_revenue is true, filtered to order_date in calendar 2025. I joined to dim_customers for company names, grouped by customer, and took the top five by revenue. I used fct_orders rather than dim_customers.lifetime_net_revenue because the latter is all-time, not 2025-only."
+ },
+ "cost_usd": 0.00041301,
+ "duration_ms": 4072,
+ "wall_ms": 5701,
+ "attempts": 1,
+ "key": "94e0e44b337ecdf8"
+}

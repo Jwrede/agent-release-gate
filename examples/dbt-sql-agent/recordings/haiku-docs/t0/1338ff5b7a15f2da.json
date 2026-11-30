@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT order_month, ROUND(SUM(net_revenue), 2) AS revenue_eur FROM marts.fct_orders WHERE is_revenue AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01' GROUP BY order_month ORDER BY order_month;",
+  "explanation": "Revenue is net_revenue of completed orders only (is_revenue = true), so the query filters on is_revenue and sums net_revenue per order_month. Shipping fees are excluded because they are not part of net_revenue. Rows are limited to order dates in calendar year 2025 and returned in month order, with the sum rounded to 2 decimals."
+ },
+ "cost_usd": 0.0008216300000000001,
+ "duration_ms": 3310,
+ "wall_ms": 4876,
+ "attempts": 1,
+ "key": "1338ff5b7a15f2da"
+}

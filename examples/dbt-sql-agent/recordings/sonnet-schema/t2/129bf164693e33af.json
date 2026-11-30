@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH yearly AS (\n  SELECT p.category,\n         COALESCE(SUM(l.net_amount) FILTER (WHERE o.order_date >= DATE '2024-01-01' AND o.order_date < DATE '2025-01-01'), 0) AS rev_2024,\n         COALESCE(SUM(l.net_amount) FILTER (WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'), 0) AS rev_2025\n  FROM marts.fct_order_lines AS l\n  JOIN marts.fct_orders AS o ON o.order_id = l.order_id\n  JOIN marts.dim_products AS p ON p.product_id = l.product_id\n  WHERE o.is_revenue\n    AND o.order_date >= DATE '2024-01-01'\n    AND o.order_date < DATE '2026-01-01'\n  GROUP BY p.category\n)\nSELECT category,\n       ROUND(rev_2024, 2) AS revenue_2024,\n       ROUND(rev_2025, 2) AS revenue_2025,\n       ROUND(rev_2025 - rev_2024, 2) AS revenue_increase\nFROM yearly\nWHERE rev_2025 > rev_2024\nORDER BY rev_2025 - rev_2024 DESC\nLIMIT 1",
+  "explanation": "This returns the product category with the largest absolute increase in net revenue from calendar year 2024 to 2025, along with both yearly totals. Revenue is the sum of line net_amount for orders flagged is_revenue, dated by order_date. I assumed the amounts are stored in EUR, since no currency column is listed. If no category grew, the query returns no rows. If two categories tie for the largest increase, only one is shown."
+ },
+ "cost_usd": 0.008740000000000001,
+ "duration_ms": 5710,
+ "wall_ms": 7113,
+ "attempts": 1,
+ "key": "129bf164693e33af"
+}

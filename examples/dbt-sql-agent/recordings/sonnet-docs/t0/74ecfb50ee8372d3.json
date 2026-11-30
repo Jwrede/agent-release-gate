@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.company_name, ROUND(SUM(o.net_revenue), 2) AS revenue FROM marts.fct_orders AS o JOIN marts.dim_customers AS c ON c.customer_id = o.customer_id WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY c.customer_id, c.company_name ORDER BY SUM(o.net_revenue) DESC, c.customer_id LIMIT 5",
+  "explanation": "Revenue is the net revenue of completed orders (is_revenue), excluding shipping, for orders dated in 2025. It is summed per customer and the top five are returned. Ties are broken by customer number."
+ },
+ "cost_usd": 0.0137142,
+ "duration_ms": 2889,
+ "wall_ms": 4989,
+ "attempts": 1,
+ "key": "74ecfb50ee8372d3"
+}

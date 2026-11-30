@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.segment, ROUND(SUM(o.net_revenue), 2) AS net_revenue_2025_eur FROM marts.fct_orders o JOIN marts.dim_customers c ON c.customer_id = o.customer_id WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY c.segment ORDER BY net_revenue_2025_eur DESC;",
+  "explanation": "Revenue is counted only from completed orders (is_revenue = true), filtered to order_date in calendar 2025 (fiscal year equals calendar year). Orders are joined to dim_customers on customer_id to get the segment, and net_revenue is summed per segment and rounded to 2 decimals. Shipping fees are excluded because net_revenue does not include them."
+ },
+ "cost_usd": 0.00083923,
+ "duration_ms": 3202,
+ "wall_ms": 4703,
+ "attempts": 1,
+ "key": "70d41e1f7e33fe04"
+}

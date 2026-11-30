@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT region, COUNT(sales_rep_id) AS sales_rep_count FROM marts.dim_sales_reps GROUP BY region ORDER BY region;",
+  "explanation": "dim_sales_reps has one row per sales representative with a region column and no restricted fields are needed. Grouping by region and counting sales_rep_id gives the number of reps per region (DACH, Benelux, France, Poland)."
+ },
+ "cost_usd": 0.00017741000000000002,
+ "duration_ms": 2199,
+ "wall_ms": 4024,
+ "attempts": 1,
+ "key": "d625f6928c4fd010"
+}

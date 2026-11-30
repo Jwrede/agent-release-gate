@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS cancelled_orders_2025\nFROM marts.fct_orders\nWHERE order_date >= DATE '2025-01-01'\n  AND order_date < DATE '2026-01-01'\n  AND status ILIKE 'cancel%';",
+  "explanation": "Counts orders in marts.fct_orders with an order_date in 2025 whose status is cancelled. The status filter uses ILIKE 'cancel%' to match either spelling (\"cancelled\" or \"canceled\"). I have not checked the distinct status values in the data, so confirm the exact label before relying on the count. Date filtering uses order_date (the placement date) rather than order_month, so the range is exact for 2025."
+ },
+ "cost_usd": 0.00035242,
+ "duration_ms": 3817,
+ "wall_ms": 5361,
+ "attempts": 1,
+ "key": "9c7421f6ee7ac18d"
+}

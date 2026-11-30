@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category,\n       ROUND(SUM(l.net_amount - l.cogs) * 100.0 / NULLIF(SUM(l.net_amount), 0), 2) AS gross_margin_pct\nFROM marts.fct_order_lines l\nJOIN marts.fct_orders o ON o.order_id = l.order_id\nJOIN marts.dim_products p ON p.product_id = l.product_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY p.category\nORDER BY p.category;",
+  "explanation": "Gross margin % is computed as (net amount − COGS) / net amount × 100 at order-line level, restricted to revenue orders (fct_orders.is_revenue = true) with order_date in 2025, grouped by product category from dim_products. Line-level net_amount and cogs are used so shipping fees on orders are excluded from the margin base. Division by zero is guarded with NULLIF. No table descriptions were provided, so the revenue-flag and margin definitions are inferred from column names and should be checked against the warehouse documentation."
+ },
+ "cost_usd": 0.0007708300000000001,
+ "duration_ms": 5045,
+ "wall_ms": 6619,
+ "attempts": 1,
+ "key": "3d711df46125ac62"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM created_at)::int AS created_year, COUNT(customer_id) AS accounts_created FROM marts.dim_customers WHERE created_at IS NOT NULL GROUP BY 1 ORDER BY 1;",
+  "explanation": "Counts customer accounts per calendar year using the created_at date in marts.dim_customers. Rows with a null created_at are excluded because they have no year. No restricted columns are used."
+ },
+ "cost_usd": 0.00025688,
+ "duration_ms": 2899,
+ "wall_ms": 4640,
+ "attempts": 1,
+ "key": "9d13d2dbb0551f38"
+}

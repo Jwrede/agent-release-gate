@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT first_order_date FROM marts.dim_customers WHERE customer_id = 42",
+  "explanation": "first_order_date in dim_customers is the date of the customer's first completed order. A null value means customer 42 has no completed order."
+ },
+ "cost_usd": 0.0019941000000000004,
+ "duration_ms": 1912,
+ "wall_ms": 3783,
+ "attempts": 1,
+ "key": "51d799c82960aa4b"
+}

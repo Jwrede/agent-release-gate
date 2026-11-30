@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.discount_amount), 2) AS total_discount_amount FROM marts.fct_orders AS o WHERE o.status = 'completed' AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01';",
+  "explanation": "Totals discount_amount from marts.fct_orders for orders with status 'completed' and order_date in calendar year 2025. I did not run this query, and the schema gives no list of status values, so the exact status string ('completed') is an assumption to verify. If the warehouse also defines completed revenue through is_revenue, that filter may need to be added."
+ },
+ "cost_usd": 0.00033693,
+ "duration_ms": 3525,
+ "wall_ms": 5288,
+ "attempts": 1,
+ "key": "e7216ae470675f22"
+}

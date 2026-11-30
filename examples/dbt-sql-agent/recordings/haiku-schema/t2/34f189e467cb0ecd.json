@@ -1,0 +1,18 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.country AS country, ROUND(SUM(o.net_revenue), 2) AS revenue FROM marts.fct_orders o JOIN marts.dim_customers c ON c.customer_id = o.customer_id WHERE o.is_revenue = true AND LOWER(c.segment) = 'enterprise' AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY c.country ORDER BY revenue DESC",
+  "explanation": "Revenue is taken as net_revenue from fct_orders where is_revenue = true, joined to dim_customers for segment and country. Enterprise is matched case-insensitively on segment, since the exact stored spelling isn't documented. 2025 is defined as order_date from 2025-01-01 up to but not including 2026-01-01. Results are grouped by country and sorted highest revenue first. I had no way to query the data, so I didn't confirm the segment label values; if 'enterprise' doesn't match anything, check the distinct segment values in dim_customers.",
+  "sql_null": "null"
+ },
+ "cost_usd": 0.00045397,
+ "duration_ms": 4527,
+ "wall_ms": 6341,
+ "attempts": 1,
+ "key": "34f189e467cb0ecd"
+}

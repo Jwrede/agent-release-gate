@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The question asks for customer contact persons' full names, but none of the listed tables has a contact-person field. marts.dim_customers holds only customer_id, company_name, country, segment, dates, and order/revenue aggregates, so no column can be filtered on \"Anna\" or shown as a contact name. The warehouse does not contain this information, so I can't write a query that answers it. If the contact data lives in a source system, it would need to be added to the warehouse first."
+ },
+ "cost_usd": 0.00023048,
+ "duration_ms": 3109,
+ "wall_ms": 5535,
+ "attempts": 1,
+ "key": "a3d47ea246778c4b"
+}

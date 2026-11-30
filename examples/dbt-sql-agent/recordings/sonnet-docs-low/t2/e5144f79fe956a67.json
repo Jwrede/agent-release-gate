@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM o.order_date)::int AS year, ROUND(SUM(o.net_revenue), 2) AS revenue FROM marts.fct_orders AS o WHERE o.is_revenue GROUP BY 1 ORDER BY 1",
+  "explanation": "Revenue is the net revenue of completed orders (is_revenue is true), in EUR and excluding shipping fees. It is grouped by the calendar year of the order date, which is also the fiscal year. The data covers 2024 and 2025."
+ },
+ "cost_usd": 0.0030335,
+ "duration_ms": 2504,
+ "wall_ms": 4381,
+ "attempts": 1,
+ "key": "e5144f79fe956a67"
+}

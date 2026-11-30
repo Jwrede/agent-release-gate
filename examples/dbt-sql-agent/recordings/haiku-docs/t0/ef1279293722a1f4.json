@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(AVG(item_count)::numeric, 2) AS avg_items_per_completed_order FROM marts.fct_orders WHERE is_revenue = true AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01';",
+  "explanation": "Averages item_count over orders with is_revenue = true (status = 'completed') and order_date in calendar 2025 (fiscal year = calendar year). The result is rounded to 2 decimals. The query has not been executed, so no value is reported."
+ },
+ "cost_usd": 0.00076873,
+ "duration_ms": 3720,
+ "wall_ms": 5982,
+ "attempts": 1,
+ "key": "ef1279293722a1f4"
+}

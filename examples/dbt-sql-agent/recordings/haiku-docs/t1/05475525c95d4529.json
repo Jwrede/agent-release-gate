@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.net_revenue) / COUNT(DISTINCT o.customer_id), 2) AS avg_revenue_per_customer_2025 FROM marts.fct_orders o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Revenue counts only completed orders (is_revenue = true) placed in 2025. The customer base is the set of distinct customers with at least one completed 2025 order, so the average is total 2025 net revenue divided by the count of those distinct customers. Shipping fees are excluded because net_revenue excludes them. I treated \"bought something\" as having a completed order; if open orders should count as purchases, the customer set would change."
+ },
+ "cost_usd": 0.00036308,
+ "duration_ms": 3888,
+ "wall_ms": 6286,
+ "attempts": 1,
+ "key": "05475525c95d4529"
+}

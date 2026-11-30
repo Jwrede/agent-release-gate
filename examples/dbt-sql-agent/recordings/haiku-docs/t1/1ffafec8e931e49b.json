@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN l.discount_pct > 0 THEN l.net_amount ELSE 0 END) / NULLIF(SUM(l.net_amount), 0), 2) AS discounted_revenue_share_pct FROM marts.fct_order_lines l JOIN marts.fct_orders o ON o.order_id = l.order_id WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01';",
+  "explanation": "Revenue is restricted to completed orders (fct_orders.is_revenue = true) placed in 2025. Line net_amount is the revenue measure at line level and sums to net_revenue. The share is the net_amount of lines with discount_pct > 0 divided by the net_amount of all lines in those orders, times 100, rounded to 2 decimals. The query has not been run."
+ },
+ "cost_usd": 0.00043453999999999997,
+ "duration_ms": 4021,
+ "wall_ms": 5742,
+ "attempts": 1,
+ "key": "1ffafec8e931e49b"
+}

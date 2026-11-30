@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND((PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY o.net_revenue))::numeric, 2) AS median_net_order_value FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Median of net_revenue (after discounts, excluding shipping) across completed orders (is_revenue is true) placed in calendar year 2025, in EUR, rounded to 2 decimals."
+ },
+ "cost_usd": 0.0032144,
+ "duration_ms": 2390,
+ "wall_ms": 3868,
+ "attempts": 1,
+ "key": "5ceee57f27cdb9cf"
+}

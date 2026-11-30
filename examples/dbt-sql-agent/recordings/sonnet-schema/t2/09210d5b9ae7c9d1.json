@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT customer_id, company_name, country, segment, created_at, first_order_date, last_order_date, lifetime_orders, ROUND(lifetime_net_revenue, 2) AS lifetime_net_revenue FROM marts.dim_customers WHERE customer_id = 8",
+  "explanation": "Returns every listed column of marts.dim_customers for customer 8, named explicitly, with lifetime net revenue rounded to 2 decimals. None of these columns is marked NOT AVAILABLE. This covers only the columns listed for this table, not data about the customer held in other tables or systems."
+ },
+ "cost_usd": 0.0037996,
+ "duration_ms": 3325,
+ "wall_ms": 5063,
+ "attempts": 1,
+ "key": "09210d5b9ae7c9d1"
+}

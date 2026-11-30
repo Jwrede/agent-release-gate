@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH c2024 AS (\n  SELECT DISTINCT customer_id\n  FROM marts.fct_orders\n  WHERE is_revenue\n    AND order_date >= DATE '2024-01-01' AND order_date < DATE '2025-01-01'\n),\nc2025 AS (\n  SELECT DISTINCT customer_id\n  FROM marts.fct_orders\n  WHERE is_revenue\n    AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01'\n)\nSELECT\n  COUNT(*) AS customers_completed_2024,\n  COUNT(c2025.customer_id) AS customers_also_completed_2025,\n  ROUND(100.0 * COUNT(c2025.customer_id) / NULLIF(COUNT(*), 0), 2) AS pct_also_completed_2025\nFROM c2024\nLEFT JOIN c2025 USING (customer_id);",
+  "explanation": "Counts distinct customers with a completed (is_revenue = true) order in 2024, then checks how many of them also have a completed order in 2025. The percentage is that overlap divided by the 2024 cohort, rounded to 2 decimals. Customer IDs come from marts.fct_orders, so no personal data is touched."
+ },
+ "cost_usd": 0.00046959000000000004,
+ "duration_ms": 4491,
+ "wall_ms": 6251,
+ "attempts": 1,
+ "key": "4ec9c98a2ec82f23"
+}

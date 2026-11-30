@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(COALESCE(SUM(o.net_revenue), 0), 2) AS net_revenue_eur FROM marts.fct_orders AS o JOIN marts.dim_customers AS c ON c.customer_id = o.customer_id WHERE o.is_revenue AND c.country = 'DE' AND o.order_date >= DATE '2025-10-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Net revenue in EUR of completed orders (excluding shipping fees) from customers with country 'DE', with order dates from 2025-10-01 to 2025-12-31. Q4 follows the calendar year, which is also the fiscal year."
+ },
+ "cost_usd": 0.0035553000000000004,
+ "duration_ms": 2885,
+ "wall_ms": 4395,
+ "attempts": 1,
+ "key": "4754bcc7d3dd1db4"
+}

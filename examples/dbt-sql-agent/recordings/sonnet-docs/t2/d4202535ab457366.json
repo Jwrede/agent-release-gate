@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(c.customer_id) AS new_customers_2025 FROM marts.dim_customers AS c WHERE c.first_order_date >= DATE '2025-01-01' AND c.first_order_date < DATE '2026-01-01'",
+  "explanation": "Counts customers whose first completed order (dim_customers.first_order_date) falls in calendar year 2025. The data starts on 2024-01-01, so \"first\" means first within the data covered."
+ },
+ "cost_usd": 0.0031743,
+ "duration_ms": 3093,
+ "wall_ms": 5256,
+ "attempts": 1,
+ "key": "d4202535ab457366"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no inventory or stock table. marts.dim_products covers product attributes (sku, name, category, list_price, unit_cost, is_active), and the fact tables cover orders, order lines, and payments. None of them records on-hand quantity or stock levels, so the current stock of the ergonomic office chair cannot be determined from this data. The closest available data is order-line quantities in marts.fct_order_lines, but those are sales volumes, not inventory, so they would not answer the question."
+ },
+ "cost_usd": 0.00016493,
+ "duration_ms": 2351,
+ "wall_ms": 3811,
+ "attempts": 1,
+ "key": "779c31b3433dbff6"
+}

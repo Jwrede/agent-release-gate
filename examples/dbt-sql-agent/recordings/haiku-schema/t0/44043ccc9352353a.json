@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The question asks for customer support tickets, but none of the listed tables (dim_customers, dim_products, dim_sales_reps, fct_order_lines, fct_orders, fct_payments) contains support ticket data, so this cannot be answered from the warehouse as provided. Enterprise customers can be identified via marts.dim_customers.segment, but without a ticket table there is nothing to count. A source table for support tickets would need to be added to the warehouse before this question can be answered."
+ },
+ "cost_usd": 0.00037743,
+ "duration_ms": 3338,
+ "wall_ms": 5092,
+ "attempts": 1,
+ "key": "44043ccc9352353a"
+}

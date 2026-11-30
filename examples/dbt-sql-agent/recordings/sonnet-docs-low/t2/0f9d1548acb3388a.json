@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse only covers 2024-01-01 to 2025-12-31, so there is no data for 2023 and its revenue can't be determined. A query would return an empty result, which should not be read as zero revenue. I can report net revenue of completed orders for 2024 or 2025 instead."
+ },
+ "cost_usd": 0.0027538,
+ "duration_ms": 2768,
+ "wall_ms": 4537,
+ "attempts": 1,
+ "key": "0f9d1548acb3388a"
+}

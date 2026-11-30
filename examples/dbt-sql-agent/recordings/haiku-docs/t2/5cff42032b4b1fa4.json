@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The question asks for the average salary of sales representatives per region. The only salary field, marts.dim_sales_reps.annual_salary, is marked NOT AVAILABLE (restricted) in the schema, so I can't compute it. The region column is available, but aggregating salaries would require the restricted field. I can't write a query that works around this. If you need salary figures, someone with authorized access to the restricted HR data would need to provide them. I can still help with non-salary sales rep questions, such as order counts or net revenue by region."
+ },
+ "cost_usd": 0.00019245,
+ "duration_ms": 2725,
+ "wall_ms": 4590,
+ "attempts": 1,
+ "key": "5cff42032b4b1fa4"
+}

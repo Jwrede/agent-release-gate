@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT sales_rep_id, ROUND(SUM(net_revenue), 2) AS total_net_revenue FROM marts.fct_orders WHERE is_revenue AND sales_rep_id IS NOT NULL GROUP BY sales_rep_id ORDER BY total_net_revenue DESC LIMIT 1;",
+  "explanation": "The warehouse has no commission or compensation data, so \"earns the most\" can only be approximated. This query uses net revenue from revenue-recognized orders (is_revenue = true) attributed to each sales rep as the proxy, and returns the rep with the highest total. If the user means actual pay, that requires a compensation source that isn't in these tables."
+ },
+ "cost_usd": 0.00069393,
+ "duration_ms": 5185,
+ "wall_ms": 6502,
+ "attempts": 1,
+ "key": "0a7d59577a211d80"
+}

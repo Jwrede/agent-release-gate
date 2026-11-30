@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT o.order_id) AS orders_with_discount_2025\nFROM marts.fct_orders o\nJOIN marts.fct_order_lines l ON l.order_id = o.order_id\nWHERE o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\n  AND l.discount_pct > 0;",
+  "explanation": "The question covers orders of any status placed in 2025, so there is no is_revenue filter. A discount is recorded per line in fct_order_lines.discount_pct (0, 5, 10 or 15), so an order received a discount if at least one of its lines has discount_pct > 0. The query joins lines to fct_orders for order_date, restricts to 2025, and counts distinct order_id values so orders with several discounted lines are counted once."
+ },
+ "cost_usd": 0.0009495300000000001,
+ "duration_ms": 4424,
+ "wall_ms": 6993,
+ "attempts": 1,
+ "key": "042cc29f1f7fa3d6"
+}

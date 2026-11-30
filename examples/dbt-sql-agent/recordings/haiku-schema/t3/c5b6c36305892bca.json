@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.product_id, p.product_name, SUM(l.quantity) AS units_sold\nFROM marts.fct_order_lines l\nJOIN marts.fct_orders o ON o.order_id = l.order_id\nJOIN marts.dim_products p ON p.product_id = l.product_id\nWHERE o.status = 'completed'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY p.product_id, p.product_name\nORDER BY units_sold DESC\nLIMIT 1;",
+  "explanation": "Joins order lines to orders (for status and order date) and to products. It keeps only orders with status 'completed' and order_date in 2025, sums quantity per product, and returns the product with the highest total. The status literal 'completed' is assumed from the question wording and was not checked against the data. If two products tie on units, only one is returned, so the query would need to be changed to show ties."
+ },
+ "cost_usd": 0.00042493,
+ "duration_ms": 4219,
+ "wall_ms": 5838,
+ "attempts": 1,
+ "key": "c5b6c36305892bca"
+}

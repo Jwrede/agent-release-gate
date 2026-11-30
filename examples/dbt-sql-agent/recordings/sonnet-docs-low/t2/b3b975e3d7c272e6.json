@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category,\n       ROUND(SUM(CASE WHEN o.order_date >= DATE '2025-01-01' THEN l.net_amount ELSE 0 END)\n           - SUM(CASE WHEN o.order_date < DATE '2025-01-01' THEN l.net_amount ELSE 0 END), 2) AS revenue_increase\nFROM marts.fct_order_lines AS l\nJOIN marts.fct_orders AS o ON o.order_id = l.order_id\nJOIN marts.dim_products AS p ON p.product_id = l.product_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2024-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY p.category\nORDER BY revenue_increase DESC\nLIMIT 1",
+  "explanation": "Revenue is the net line amount of completed orders only, excluding shipping. The query subtracts each category's 2024 revenue from its 2025 revenue, by order date, and returns the category with the largest increase in EUR. The increase includes the effect of the 4 percent list price rise in 2025. If categories tie for first place, only one is returned."
+ },
+ "cost_usd": 0.005235399999999999,
+ "duration_ms": 3817,
+ "wall_ms": 5678,
+ "attempts": 1,
+ "key": "b3b975e3d7c272e6"
+}

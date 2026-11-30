@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category,\n       ROUND(SUM(l.net_amount), 2) AS net_revenue,\n       ROUND(SUM(l.net_amount - l.cogs), 2) AS gross_margin,\n       ROUND(100.0 * SUM(l.net_amount - l.cogs) / NULLIF(SUM(l.net_amount), 0), 2) AS gross_margin_pct\nFROM marts.fct_order_lines l\nJOIN marts.fct_orders o ON o.order_id = l.order_id\nJOIN marts.dim_products p ON p.product_id = l.product_id\nWHERE o.is_revenue = true\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY p.category\nORDER BY p.category;",
+  "explanation": "Gross margin percent per product category for 2025, using only completed orders (is_revenue = true) with order_date in 2025. Line-level net_amount and cogs are joined to fct_orders for status/date and to dim_products for category. Gross margin = net revenue - COGS, and gross margin percent = sum(gross margin) / sum(net revenue) * 100, rounded to 2 decimals. Revenue excludes shipping fees, consistent with the data definitions."
+ },
+ "cost_usd": 0.00053297,
+ "duration_ms": 4618,
+ "wall_ms": 6503,
+ "attempts": 1,
+ "key": "f9fbc4aaf26448d5"
+}

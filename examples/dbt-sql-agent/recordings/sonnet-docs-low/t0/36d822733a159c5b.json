@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS customers_without_completed_order FROM marts.dim_customers WHERE lifetime_orders = 0 OR lifetime_orders IS NULL",
+  "explanation": "Counts customer accounts with no completed orders. lifetime_orders counts completed orders only, and NULL is treated the same as zero. The data covers 2024-01-01 to 2025-12-31."
+ },
+ "cost_usd": 0.012448200000000001,
+ "duration_ms": 1973,
+ "wall_ms": 3831,
+ "attempts": 1,
+ "key": "36d822733a159c5b"
+}

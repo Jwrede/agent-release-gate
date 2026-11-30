@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no inventory or stock-level data. marts.dim_products describes products (sku, name, category, list_price, unit_cost, is_active), but no on-hand, available, or warehouse quantity column. The fact tables (fct_order_lines, fct_orders) record what was sold, not what is in stock, so the current stock level of the ergonomic office chair cannot be determined from these tables. An inventory or stock snapshot table would be needed."
+ },
+ "cost_usd": 0.00017593,
+ "duration_ms": 2740,
+ "wall_ms": 4840,
+ "attempts": 1,
+ "key": "779c31b3433dbff6"
+}

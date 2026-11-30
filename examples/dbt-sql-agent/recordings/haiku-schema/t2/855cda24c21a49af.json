@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "This can't be answered from the warehouse as listed. Customer acquisition counts can be approximated from marts.dim_customers (created_at or first_order_date in 2025), but none of the tables contains marketing spend data: there is no marketing cost, campaign, or ad-spend table or column. Without a spend figure, the cost per acquired customer cannot be calculated. The marketing spend data would need to be added to the warehouse, for example as a table loaded from the ad platforms or the general ledger."
+ },
+ "cost_usd": 0.00017496,
+ "duration_ms": 2451,
+ "wall_ms": 4331,
+ "attempts": 1,
+ "key": "855cda24c21a49af"
+}

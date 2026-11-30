@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH per_customer AS (SELECT o.customer_id, SUM(o.net_revenue) AS revenue FROM marts.fct_orders o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY o.customer_id), ranked AS (SELECT p.revenue, ROW_NUMBER() OVER (ORDER BY p.revenue DESC, p.customer_id) AS rn FROM per_customer p) SELECT ROUND(100.0 * SUM(r.revenue) FILTER (WHERE r.rn <= 10) / NULLIF(SUM(r.revenue), 0), 2) AS top10_revenue_pct FROM ranked r",
+  "explanation": "Revenue is the net revenue of completed orders placed in 2025, excluding shipping. Customers are ranked by their 2025 revenue, and the top ten's total is shown as a percentage of all 2025 revenue. Any tie at tenth place is broken by customer_id."
+ },
+ "cost_usd": 0.0047953,
+ "duration_ms": 3646,
+ "wall_ms": 5621,
+ "attempts": 1,
+ "key": "6cbeae5d533dfb15"
+}

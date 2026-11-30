@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(COALESCE(SUM(o.shipping_fee), 0), 2) AS shipping_fees_eur FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Totals the shipping fees in EUR on completed orders (is_revenue is true) with an order date in 2025. The year is based on when the order was placed, not when it was paid. Shipping fees are reported on their own because they are not part of revenue."
+ },
+ "cost_usd": 0.0130882,
+ "duration_ms": 2507,
+ "wall_ms": 4382,
+ "attempts": 1,
+ "key": "e16d62ea170249ce"
+}

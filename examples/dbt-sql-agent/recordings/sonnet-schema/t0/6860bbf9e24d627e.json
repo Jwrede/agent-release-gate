@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * SUM(o.gross_margin) / NULLIF(SUM(o.net_revenue), 0), 2) AS gross_margin_pct\nFROM marts.fct_orders AS o\nWHERE o.status = 'completed'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Gross margin percent is total gross margin divided by total net revenue, for orders dated in 2025. It is a ratio of totals, not an average of per-order percentages. I read \"completed orders\" as status = 'completed'. The table listing gave no column descriptions, so please confirm that status value. If you meant all orders that count as revenue, filter on is_revenue instead."
+ },
+ "cost_usd": 0.009248200000000002,
+ "duration_ms": 3915,
+ "wall_ms": 5700,
+ "attempts": 1,
+ "key": "6860bbf9e24d627e"
+}

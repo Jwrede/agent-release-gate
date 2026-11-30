@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.discount_amount), 2) AS discount_eur FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Sums the line discounts in EUR on completed orders (is_revenue is true) with an order date in 2025."
+ },
+ "cost_usd": 0.0025945,
+ "duration_ms": 2141,
+ "wall_ms": 3761,
+ "attempts": 1,
+ "key": "d0267ebf1741b8a2"
+}

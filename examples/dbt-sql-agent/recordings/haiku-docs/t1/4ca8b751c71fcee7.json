@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT country, COUNT(*) AS customer_count FROM marts.dim_customers GROUP BY country ORDER BY country;",
+  "explanation": "Counts customer accounts (one row per customer in dim_customers) grouped by country code. No filter is applied since the question asks for all customers, and dim_customers contains one row per account."
+ },
+ "cost_usd": 0.00013239,
+ "duration_ms": 17048,
+ "wall_ms": 18392,
+ "attempts": 1,
+ "key": "4ca8b751c71fcee7"
+}

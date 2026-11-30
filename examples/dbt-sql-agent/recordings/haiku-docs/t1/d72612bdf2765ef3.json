@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH monthly AS (\n  SELECT order_month, SUM(net_revenue) AS revenue\n  FROM marts.fct_orders\n  WHERE is_revenue\n  GROUP BY order_month\n),\nwith_prev AS (\n  SELECT order_month, revenue,\n         LAG(revenue) OVER (ORDER BY order_month) AS prev_revenue\n  FROM monthly\n)\nSELECT order_month,\n       ROUND(revenue, 2) AS net_revenue,\n       ROUND((revenue - prev_revenue) / NULLIF(prev_revenue, 0) * 100, 2) AS mom_growth_pct\nFROM with_prev\nWHERE order_month >= DATE '2025-01-01'\n  AND order_month < DATE '2026-01-01'\nORDER BY order_month;",
+  "explanation": "Revenue is taken from completed orders only (is_revenue = true) and summed net_revenue per order_month. A LAG window over all months provides the prior month, so January 2025 is compared against December 2024 rather than being left blank. The output is then filtered to the 12 months of 2025 and ordered by month. Growth is (current - previous) / previous * 100, rounded to 2 decimals; NULLIF guards against division by zero. I have not executed this query, so it is unverified against the warehouse."
+ },
+ "cost_usd": 0.0006310900000000001,
+ "duration_ms": 5844,
+ "wall_ms": 7500,
+ "attempts": 1,
+ "key": "d72612bdf2765ef3"
+}

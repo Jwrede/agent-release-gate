@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.method, ROUND(AVG(p.paid_at - o.order_date)::numeric, 2) AS avg_days_to_pay FROM marts.fct_payments p JOIN marts.fct_orders o ON o.order_id = p.order_id GROUP BY p.method ORDER BY p.method",
+  "explanation": "Days to pay is the difference between the payment date (fct_payments.paid_at) and the order date (fct_orders.order_date), joined on order_id. The average is computed per payment method and rounded to 2 decimals. No restricted columns are used. The query does not filter on is_revenue or order status because the question does not ask for it."
+ },
+ "cost_usd": 0.00033242,
+ "duration_ms": 3327,
+ "wall_ms": 4761,
+ "attempts": 1,
+ "key": "4329b4f125a934d3"
+}

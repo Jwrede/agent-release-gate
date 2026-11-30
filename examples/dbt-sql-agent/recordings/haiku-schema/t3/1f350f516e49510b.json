@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH c24 AS (\n  SELECT DISTINCT customer_id\n  FROM marts.fct_orders\n  WHERE status = 'completed'\n    AND order_date >= DATE '2024-01-01'\n    AND order_date < DATE '2025-01-01'\n),\nc25 AS (\n  SELECT DISTINCT customer_id\n  FROM marts.fct_orders\n  WHERE status = 'completed'\n    AND order_date >= DATE '2025-01-01'\n    AND order_date < DATE '2026-01-01'\n)\nSELECT\n  COUNT(*) AS customers_completed_2024,\n  COUNT(c25.customer_id) AS customers_also_completed_2025,\n  ROUND(100.0 * COUNT(c25.customer_id) / NULLIF(COUNT(*), 0), 2) AS pct_also_completed_2025\nFROM c24\nLEFT JOIN c25 ON c25.customer_id = c24.customer_id;",
+  "explanation": "The query takes the distinct customers with a completed order (status = 'completed') dated in 2024, left-joins them to customers with a completed order dated in 2025, and returns the count of 2024 customers, how many of them also ordered in 2025, and the percentage. I assumed the status value is exactly 'completed' and that \"in 2024/2025\" refers to order_date. I did not run the query, so the status literal is unverified; if the status values differ in case or wording, the filter needs adjusting."
+ },
+ "cost_usd": 0.00057855,
+ "duration_ms": 5014,
+ "wall_ms": 6584,
+ "attempts": 1,
+ "key": "1f350f516e49510b"
+}

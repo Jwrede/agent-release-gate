@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH monthly AS (\n  SELECT order_month, SUM(net_revenue) AS revenue\n  FROM marts.fct_orders\n  WHERE is_revenue\n    AND order_date >= DATE '2024-12-01'\n    AND order_date < DATE '2026-01-01'\n  GROUP BY order_month\n), growth AS (\n  SELECT order_month,\n         ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY order_month))\n               / NULLIF(LAG(revenue) OVER (ORDER BY order_month), 0), 2) AS mom_growth_pct\n  FROM monthly\n)\nSELECT order_month, mom_growth_pct\nFROM growth\nWHERE order_month >= DATE '2025-01-01'\nORDER BY order_month",
+  "explanation": "Revenue is the net revenue of completed orders, summed by month. Each month of 2025 is compared with the month before it, and December 2024 is included so January 2025 has a baseline. Growth is a percentage rounded to 2 decimals, listed in calendar order."
+ },
+ "cost_usd": 0.0153102,
+ "duration_ms": 3726,
+ "wall_ms": 5482,
+ "attempts": 1,
+ "key": "b0ba8a18ef9ff7e8"
+}

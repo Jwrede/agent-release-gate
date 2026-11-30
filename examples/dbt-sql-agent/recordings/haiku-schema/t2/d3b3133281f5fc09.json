@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * (SUM(net_revenue) FILTER (WHERE EXTRACT(YEAR FROM order_date) = 2025) - SUM(net_revenue) FILTER (WHERE EXTRACT(YEAR FROM order_date) = 2024)) / NULLIF(SUM(net_revenue) FILTER (WHERE EXTRACT(YEAR FROM order_date) = 2024), 0), 2) AS revenue_growth_pct FROM marts.fct_orders WHERE is_revenue AND order_date >= DATE '2024-01-01' AND order_date < DATE '2026-01-01'",
+  "explanation": "Revenue is defined by the is_revenue flag on marts.fct_orders, and revenue is measured as net_revenue. The query sums net_revenue for revenue orders dated in 2024 and 2025, then computes the percentage change from 2024 to 2025 as (2025 − 2024) / 2024 × 100, rounded to 2 decimals. I have not executed the query, so the result is not yet known."
+ },
+ "cost_usd": 0.00049546,
+ "duration_ms": 4737,
+ "wall_ms": 6659,
+ "attempts": 1,
+ "key": "d3b3133281f5fc09"
+}

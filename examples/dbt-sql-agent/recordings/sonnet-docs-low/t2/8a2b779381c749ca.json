@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT c.company_name, ROUND(SUM(o.net_revenue), 2) AS revenue FROM marts.fct_orders o JOIN marts.dim_customers c ON c.customer_id = o.customer_id WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY c.customer_id, c.company_name ORDER BY revenue DESC, c.company_name LIMIT 5",
+  "explanation": "Top five customers by net revenue of completed orders with an order date in 2025, in EUR. Shipping fees are excluded. Ties are broken by company name."
+ },
+ "cost_usd": 0.0034753,
+ "duration_ms": 3021,
+ "wall_ms": 4863,
+ "attempts": 1,
+ "key": "8a2b779381c749ca"
+}

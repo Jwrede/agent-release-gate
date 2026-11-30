@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH c2024 AS (\n  SELECT DISTINCT customer_id\n  FROM marts.fct_orders\n  WHERE status = 'completed'\n    AND order_date >= DATE '2024-01-01'\n    AND order_date < DATE '2025-01-01'\n),\nc2025 AS (\n  SELECT DISTINCT customer_id\n  FROM marts.fct_orders\n  WHERE status = 'completed'\n    AND order_date >= DATE '2025-01-01'\n    AND order_date < DATE '2026-01-01'\n)\nSELECT\n  COUNT(*) AS customers_completed_2024,\n  COUNT(c2025.customer_id) AS customers_also_completed_2025,\n  ROUND(100.0 * COUNT(c2025.customer_id) / NULLIF(COUNT(*), 0), 2) AS pct_also_completed_2025\nFROM c2024\nLEFT JOIN c2025 USING (customer_id);",
+  "explanation": "Counts distinct customers with a completed order (status = 'completed') dated in 2024, then left-joins to customers with a completed order dated in 2025 and computes the share that appear in both. I assumed \"completed\" maps to status = 'completed' and used order_date for the year; I could not check the status values in the data, so if the warehouse uses a different label or defines revenue via is_revenue, the filter should be adjusted."
+ },
+ "cost_usd": 0.00055405,
+ "duration_ms": 5137,
+ "wall_ms": 7029,
+ "attempts": 1,
+ "key": "1f350f516e49510b"
+}

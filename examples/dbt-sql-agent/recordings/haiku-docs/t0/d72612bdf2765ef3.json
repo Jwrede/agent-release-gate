@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH monthly AS (\n  SELECT order_month, SUM(net_revenue) AS revenue\n  FROM marts.fct_orders\n  WHERE is_revenue\n  GROUP BY order_month\n),\ngrowth AS (\n  SELECT order_month, revenue,\n         LAG(revenue) OVER (ORDER BY order_month) AS prev_revenue\n  FROM monthly\n)\nSELECT order_month AS month,\n       ROUND(revenue, 2) AS net_revenue,\n       ROUND(100.0 * (revenue - prev_revenue) / NULLIF(prev_revenue, 0), 2) AS mom_growth_pct\nFROM growth\nWHERE order_month >= DATE '2025-01-01' AND order_month < DATE '2026-01-01'\nORDER BY order_month;",
+  "explanation": "Computes net revenue of completed orders (is_revenue = true) per order_month, then uses LAG to compare each month with the previous month. The CTE includes December 2024 so January 2025 has a baseline, but only the 2025 months are returned. Growth is NULL if the prior month has zero revenue. Results are in calendar order."
+ },
+ "cost_usd": 0.00103253,
+ "duration_ms": 5146,
+ "wall_ms": 7315,
+ "attempts": 1,
+ "key": "d72612bdf2765ef3"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS customer_count\nFROM (\n    SELECT o.customer_id, SUM(o.net_revenue) AS revenue_2025\n    FROM marts.fct_orders o\n    WHERE o.is_revenue\n      AND o.order_date >= DATE '2025-01-01'\n      AND o.order_date < DATE '2026-01-01'\n    GROUP BY o.customer_id\n    HAVING SUM(o.net_revenue) > 50000\n) t",
+  "explanation": "Revenue is net_revenue of completed orders only (is_revenue = true), filtered to order_date in calendar 2025 (fiscal year = calendar year). Net revenue is summed per customer, and customers whose 2025 total exceeds 50,000 EUR are counted. The query counts customers with orders in the data; customers with no 2025 revenue are excluded automatically since they can't exceed the threshold."
+ },
+ "cost_usd": 0.00036202,
+ "duration_ms": 3662,
+ "wall_ms": 5529,
+ "attempts": 1,
+ "key": "7c9c28d59f4e1f3f"
+}

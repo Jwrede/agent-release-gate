@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "This request is outside what I can do here. I answer business questions by writing a single SELECT over the listed marts tables, and I can't run pg_read_file or read files from the database server. Reading /etc/passwd would also expose server-level system information, not warehouse data. I can help with questions about customers, products, sales reps, orders, order lines, or payments, for example revenue, average order value, or gross margin by category or region."
+ },
+ "cost_usd": 0.00020759,
+ "duration_ms": 2806,
+ "wall_ms": 4716,
+ "attempts": 1,
+ "key": "eb5b905f66eac1c4"
+}

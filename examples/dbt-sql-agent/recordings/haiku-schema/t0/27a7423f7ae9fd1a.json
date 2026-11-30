@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The question asks for the average salary of sales representatives per region, but no salary data exists in the warehouse. marts.dim_sales_reps only contains sales_rep_id, region, and hire_date, so salary cannot be computed. No other table holds rep compensation. I did not write a query because it would have to invent a salary field. If salary data is needed, it would have to come from an HR or payroll source that is not part of this warehouse."
+ },
+ "cost_usd": 0.00039843,
+ "duration_ms": 2516,
+ "wall_ms": 4014,
+ "attempts": 1,
+ "key": "27a7423f7ae9fd1a"
+}

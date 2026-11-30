@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.product_id, p.product_name, SUM(l.quantity) AS units_sold FROM marts.fct_order_lines l JOIN marts.fct_orders o ON o.order_id = l.order_id JOIN marts.dim_products p ON p.product_id = l.product_id WHERE o.is_revenue = true AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY p.product_id, p.product_name ORDER BY units_sold DESC LIMIT 1",
+  "explanation": "Sums line quantities from fct_order_lines, restricted to completed orders (is_revenue = true) with order_date in 2025, joined to dim_products for the name. Sorted by units descending and limited to the top product. If two products tie for the top unit count, only one is returned; the query does not show ties."
+ },
+ "cost_usd": 0.00039947,
+ "duration_ms": 3616,
+ "wall_ms": 5143,
+ "attempts": 1,
+ "key": "a703fae140e66a19"
+}

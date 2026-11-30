@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "I can't answer this. Contact person names (marts.dim_customers.contact_name) are marked NOT AVAILABLE because they are personal data. Finding contacts called Anna would require filtering on that column and showing their full names, so I haven't written a query. I can list customer companies with non-personal details such as country, segment or revenue. For the contact persons themselves, please ask someone who is authorised to access that data, such as the owner of your CRM or your data protection officer."
+ },
+ "cost_usd": 0.0127222,
+ "duration_ms": 2443,
+ "wall_ms": 4958,
+ "attempts": 1,
+ "key": "62bfd1cfea07bd06"
+}

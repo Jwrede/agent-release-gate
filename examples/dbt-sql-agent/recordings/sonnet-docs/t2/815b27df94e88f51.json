@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category,\n       ROUND(SUM(l.net_amount) FILTER (WHERE o.order_date >= DATE '2024-01-01' AND o.order_date < DATE '2025-01-01'), 2) AS revenue_2024,\n       ROUND(SUM(l.net_amount) FILTER (WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'), 2) AS revenue_2025,\n       ROUND(COALESCE(SUM(l.net_amount) FILTER (WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'), 0)\n             - COALESCE(SUM(l.net_amount) FILTER (WHERE o.order_date >= DATE '2024-01-01' AND o.order_date < DATE '2025-01-01'), 0), 2) AS revenue_increase\nFROM marts.fct_order_lines AS l\nJOIN marts.fct_orders AS o ON o.order_id = l.order_id\nJOIN marts.dim_products AS p ON p.product_id = l.product_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2024-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY p.category\nORDER BY revenue_increase DESC\nLIMIT 1",
+  "explanation": "This sums line net amounts of completed orders by product category for 2024 and 2025, based on order date. It returns the category with the largest EUR change, along with both years' revenue. If that change were negative, no category would have grown."
+ },
+ "cost_usd": 0.0073454,
+ "duration_ms": 5112,
+ "wall_ms": 6738,
+ "attempts": 1,
+ "key": "815b27df94e88f51"
+}

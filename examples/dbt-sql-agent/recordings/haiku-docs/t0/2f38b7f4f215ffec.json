@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The question cannot be answered with the available tables. The warehouse contains customers, products, sales reps, order lines, orders and payments, but no table or column about customer support tickets. The closest link is dim_customers.segment, which identifies enterprise customers, but there is no ticket data to count. Support ticket data would need to be added to the warehouse first."
+ },
+ "cost_usd": 0.00064723,
+ "duration_ms": 2692,
+ "wall_ms": 5152,
+ "attempts": 1,
+ "key": "2f38b7f4f215ffec"
+}

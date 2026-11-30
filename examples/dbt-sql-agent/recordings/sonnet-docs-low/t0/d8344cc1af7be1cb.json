@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT o.order_month, ROUND(SUM(o.net_revenue), 2) AS revenue FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY o.order_month ORDER BY o.order_month",
+  "explanation": "Monthly revenue for 2025 is the net revenue of completed orders (is_revenue), excluding shipping fees. It is grouped by order month and listed in calendar order, in EUR."
+ },
+ "cost_usd": 0.0130322,
+ "duration_ms": 2741,
+ "wall_ms": 5150,
+ "attempts": 1,
+ "key": "d8344cc1af7be1cb"
+}

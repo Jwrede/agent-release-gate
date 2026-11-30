@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS open_orders FROM marts.fct_orders WHERE status = 'open'",
+  "explanation": "Counts orders in marts.fct_orders whose status is 'open'. I was given no list of status values, so 'open' is an assumption that I haven't checked against the data. If open orders are recorded under another value, such as 'pending', or if you mean orders that aren't fully paid, the query needs to change. A result of 0 could mean the status value is different."
+ },
+ "cost_usd": 0.0037981,
+ "duration_ms": 4040,
+ "wall_ms": 5807,
+ "attempts": 1,
+ "key": "bad6e012974a2c55"
+}

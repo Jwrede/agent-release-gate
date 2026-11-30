@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT order_month, revenue, ROUND(100.0 * (revenue - prev_revenue) / NULLIF(prev_revenue, 0), 2) AS mom_growth_pct FROM (SELECT order_month, ROUND(SUM(net_revenue), 2) AS revenue, LAG(ROUND(SUM(net_revenue), 2)) OVER (ORDER BY order_month) AS prev_revenue FROM marts.fct_orders WHERE is_revenue GROUP BY order_month) m WHERE order_month >= DATE '2025-01-01' AND order_month < DATE '2026-01-01' ORDER BY order_month;",
+  "explanation": "Revenue is defined by fct_orders.is_revenue = true, measured as net_revenue and aggregated by order_month. The LAG window runs over all months so January 2025 is compared against December 2024, and the result is then filtered to 2025. Growth is (revenue - previous month) / previous month * 100, rounded to 2 decimals; NULLIF guards against division by zero. The query was not executed, so it has not been validated against the data."
+ },
+ "cost_usd": 0.00069773,
+ "duration_ms": 4821,
+ "wall_ms": 6744,
+ "attempts": 1,
+ "key": "936f1d736fabe1b3"
+}

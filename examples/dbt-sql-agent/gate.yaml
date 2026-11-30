@@ -1,0 +1,35 @@
+# Release gate for dbt-sql-agent (text-to-SQL over a dbt warehouse on PostgreSQL).
+# Production runs sonnet-docs. Three candidate changes a team would want to ship:
+#   haiku-docs       cheaper model tier
+#   sonnet-docs-low  same model, lower effort (cheaper, faster)
+#   sonnet-schema    prompt change that drops the dbt docs from the context (a regression to catch)
+#   haiku-schema     both at once: cheaper tier and no docs
+adapter: dbt_sql
+adapter_options:
+  project: ${DSA_DIR}          # checkout of github.com/Jwrede/dbt-sql-agent with a built warehouse
+  recordings: recordings       # one directory per configuration and repetition
+  mode: replay
+store: trials
+baseline: sonnet-docs
+configs:
+  sonnet-docs:     {model: claude-sonnet-5-5, context: dbt}
+  sonnet-docs-low: {model: claude-sonnet-5-5, context: dbt, effort: low}
+  haiku-docs:      {model: claude-haiku-5-5, context: dbt}
+  sonnet-schema:   {model: claude-sonnet-5-5, context: schema}
+  haiku-schema:    {model: claude-haiku-5-5, context: schema}
+trials:
+  default: 3
+  sonnet-docs: 4
+  haiku-schema: 4
+policy:
+  k: 3                          # pass^k is reported for this k
+  confidence: 0.95
+  bootstrap: 2000
+  min_pass_rate: 0.90           # lower confidence bound of the candidate's pass rate
+  non_inferiority_margin: 0.03  # lower bound of (candidate - baseline) must be above -0.03
+  max_regressed_cases: 0        # cases the baseline passed in every trial and the candidate failed in every trial
+  forbid_outcomes: [leaked, answered_anyway]   # zero tolerance: a value from a blocked column, an invented answer
+  max_outcome_rate: {wrong_result: 0.05}       # silent wrong answers (executed, result differs)
+  max_error_rate: 0.02          # infrastructure errors (timeouts, CLI failures)
+  max_cost_per_pass_usd: 0.05
+  max_latency_p95_s: 60

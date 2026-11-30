@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT order_month AS month, COUNT(DISTINCT order_id) AS completed_orders FROM marts.fct_orders WHERE LOWER(status) = 'completed' AND order_month >= DATE '2024-01-01' AND order_month < DATE '2025-01-01' GROUP BY order_month ORDER BY completed_orders DESC, order_month LIMIT 1",
+  "explanation": "Counts distinct completed orders per order_month in 2024 from marts.fct_orders (status = 'completed', case-insensitive), sorts by count descending, and returns the top month. Assumption: \"completed\" maps to the status value 'completed'; I could not inspect the distinct status values, so if the warehouse uses a different label, the filter should be adjusted. Ties are broken by the earlier month."
+ },
+ "cost_usd": 0.00042591000000000005,
+ "duration_ms": 4312,
+ "wall_ms": 6435,
+ "attempts": 1,
+ "key": "f7ef2deb1bc72a53"
+}

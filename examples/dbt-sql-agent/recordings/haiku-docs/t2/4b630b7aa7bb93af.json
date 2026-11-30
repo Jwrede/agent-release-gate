@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.category, ROUND(SUM(l.net_amount), 2) AS net_revenue, RANK() OVER (ORDER BY SUM(l.net_amount) DESC) AS revenue_rank FROM marts.fct_order_lines l JOIN marts.fct_orders o ON o.order_id = l.order_id JOIN marts.dim_products p ON p.product_id = l.product_id WHERE o.is_revenue GROUP BY p.category ORDER BY net_revenue DESC",
+  "explanation": "Revenue per product category is the sum of line net_amount for orders where fct_orders.is_revenue is true (status = completed), over all dates in 2024-2025. Lines are joined to fct_orders for the status filter and to dim_products for the category. Results are ranked highest first. The query was not executed here."
+ },
+ "cost_usd": 0.000386,
+ "duration_ms": 3560,
+ "wall_ms": 5132,
+ "attempts": 1,
+ "key": "4b630b7aa7bb93af"
+}

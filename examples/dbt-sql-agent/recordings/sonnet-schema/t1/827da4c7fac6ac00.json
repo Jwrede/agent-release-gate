@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.discount_amount), 2) AS total_discount FROM marts.fct_orders AS o WHERE o.status = 'completed' AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "This sums the discount amount on orders with status 'completed' and an order date in 2025. It assumes \"completed\" refers to that status value, which I haven't checked against the data. It filters on status rather than the broader is_revenue flag, and uses the order date, not the payment date."
+ },
+ "cost_usd": 0.0038291,
+ "duration_ms": 3442,
+ "wall_ms": 5514,
+ "attempts": 1,
+ "key": "827da4c7fac6ac00"
+}

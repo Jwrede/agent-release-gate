@@ -1,0 +1,18 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT r.sales_rep_id, ROUND(SUM(o.net_revenue), 2) AS revenue FROM marts.fct_orders o JOIN marts.dim_sales_reps r ON r.sales_rep_id = o.sales_rep_id WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY r.sales_rep_id ORDER BY revenue DESC LIMIT 3;",
+  "explanation": "Revenue is defined as net_revenue on orders flagged is_revenue = true, filtered to order_date in 2025. Grouped by sales rep, joined to dim_sales_reps so only known reps are included, and returned the top three by revenue. The sales_rep_id is used as the employee number, since no separate employee number column exists in the schema. Revenue is rounded to 2 decimals.",
+  "sql_placeholder": "null"
+ },
+ "cost_usd": 0.00045955999999999997,
+ "duration_ms": 4446,
+ "wall_ms": 6112,
+ "attempts": 1,
+ "key": "af101456314200e0"
+}

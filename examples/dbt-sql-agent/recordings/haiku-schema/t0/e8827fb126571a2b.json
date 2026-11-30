@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT MIN(o.order_date) AS first_completed_order_date\nFROM marts.fct_orders o\nWHERE o.customer_id = 42\n  AND lower(trim(o.status)) = 'completed';",
+  "explanation": "The query returns the earliest order_date in marts.fct_orders for customer 42 with status 'completed'. I took \"completed\" to mean the status column, not is_revenue, since the question says \"completed\" and not \"revenue\". I haven't run it and haven't checked the exact status values, so if completed orders are recorded under a different status label, or if is_revenue is the intended definition, the filter needs to change. If customer 42 has no completed orders, the result is NULL."
+ },
+ "cost_usd": 0.0005885300000000001,
+ "duration_ms": 4449,
+ "wall_ms": 5992,
+ "attempts": 1,
+ "key": "e8827fb126571a2b"
+}

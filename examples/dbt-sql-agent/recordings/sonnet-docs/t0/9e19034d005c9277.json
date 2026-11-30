@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(o.net_revenue) / NULLIF(COUNT(*), 0), 2) AS aov_eur FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Average order value for 2025 is the net revenue of completed orders divided by the number of completed orders, using orders dated in calendar year 2025. Shipping fees are excluded, and the result is in EUR."
+ },
+ "cost_usd": 0.0129542,
+ "duration_ms": 2485,
+ "wall_ms": 4071,
+ "attempts": 1,
+ "key": "9e19034d005c9277"
+}

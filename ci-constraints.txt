@@ -1,0 +1,2 @@
+# Versions the committed trials were produced with (the SQL text in trials/ comes from sqlglot)
+sqlglot==30.35.0

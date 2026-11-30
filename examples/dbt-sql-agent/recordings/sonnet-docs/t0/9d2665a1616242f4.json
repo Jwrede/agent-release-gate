@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH c AS (SELECT customer_id, BOOL_OR(order_date >= DATE '2024-01-01' AND order_date < DATE '2025-01-01') AS in_2024, BOOL_OR(order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01') AS in_2025 FROM marts.fct_orders WHERE is_revenue GROUP BY customer_id) SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE in_2025) / NULLIF(COUNT(*), 0), 2) AS retention_pct FROM c WHERE in_2024",
+  "explanation": "The base is every customer with at least one completed order (is_revenue) in calendar year 2024. The result is the percentage of those customers who also had at least one completed order in 2025, rounded to 2 decimals."
+ },
+ "cost_usd": 0.014080200000000001,
+ "duration_ms": 2886,
+ "wall_ms": 4638,
+ "attempts": 1,
+ "key": "9d2665a1616242f4"
+}

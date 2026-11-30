@@ -1,0 +1,36 @@
+name: agent-release-gate
+description: Statistical release gate for LLM agent changes (repeated trials, pass^k, paired comparison with the baseline)
+inputs:
+  gate-file:
+    description: Path to the gate file (adapter, configurations, baseline, policy)
+    required: true
+  store:
+    description: Trial store directory (default from the gate file)
+    required: false
+    default: ""
+  fail-on-gate:
+    description: Fail the step when a gated candidate fails
+    required: false
+    default: "true"
+outputs:
+  passed:
+    description: '"true" when every gated candidate passed'
+    value: ${{ steps.gate.outputs.passed }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: pip install "${{ github.action_path }}"
+    - id: gate
+      shell: bash
+      run: |
+        args=("${{ inputs.gate-file }}" --markdown "$RUNNER_TEMP/gate.md" --junit "$RUNNER_TEMP/gate-junit.xml")
+        if [ -n "${{ inputs.store }}" ]; then args+=(--store "${{ inputs.store }}"); fi
+        set +e
+        agent-release-gate check "${args[@]}"
+        rc=$?
+        set -e
+        cat "$RUNNER_TEMP/gate.md" >> "$GITHUB_STEP_SUMMARY"
+        if [ "$rc" = 0 ]; then echo "passed=true" >> "$GITHUB_OUTPUT"; else echo "passed=false" >> "$GITHUB_OUTPUT"; fi
+        if [ "$rc" != 0 ] && [ "$rc" != 1 ]; then exit "$rc"; fi
+        if [ "$rc" = 1 ] && [ "${{ inputs.fail-on-gate }}" = "true" ]; then exit 1; fi

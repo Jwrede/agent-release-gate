@@ -1,0 +1,18 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT o.order_id) AS cancelled_orders_2025\nFROM marts.fct_orders o\nWHERE o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\n  AND LOWER(o.status) = 'cancelled';",
+  "explanation": "Counts distinct orders in marts.fct_orders with an order_date in calendar 2025 whose status is 'cancelled'. I could not inspect the status values, so the literal 'cancelled' is an assumption; LOWER() guards against case differences. If the warehouse uses a different label (e.g. 'canceled'), the filter needs adjusting. I did not filter on is_revenue, since cancelled orders are not revenue by definition and the question asks for a count of orders, not revenue.",
+  "sql_null": "false"
+ },
+ "cost_usd": 0.00052613,
+ "duration_ms": 3951,
+ "wall_ms": 6368,
+ "attempts": 1,
+ "key": "9c7421f6ee7ac18d"
+}

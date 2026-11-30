@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT o.order_id) AS cancelled_order_count\nFROM marts.fct_orders o\nWHERE o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\n  AND LOWER(o.status) LIKE '%cancel%';",
+  "explanation": "Counts distinct orders in fct_orders with an order_date in calendar year 2025 whose status indicates cancellation. The status values are not documented in the provided schema and I could not run the query to inspect them, so the filter uses a case-insensitive match on '%cancel%' to cover both 'cancelled' and 'canceled' spellings. If the status values are known (e.g. exactly 'cancelled'), the filter can be tightened to an equality check. Revenue flags (is_revenue) were not used because the question asks about cancelled orders, not revenue."
+ },
+ "cost_usd": 0.00032492,
+ "duration_ms": 3614,
+ "wall_ms": 5024,
+ "attempts": 1,
+ "key": "9c7421f6ee7ac18d"
+}

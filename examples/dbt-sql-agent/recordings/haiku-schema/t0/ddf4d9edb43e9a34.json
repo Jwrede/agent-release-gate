@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH revenue_by_year AS (\n  SELECT\n    customer_id,\n    SUM(CASE WHEN order_date >= DATE '2024-01-01' AND order_date < DATE '2025-01-01' THEN net_revenue ELSE 0 END) AS rev_2024,\n    SUM(CASE WHEN order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01' THEN net_revenue ELSE 0 END) AS rev_2025\n  FROM marts.fct_orders\n  WHERE is_revenue\n  GROUP BY customer_id\n)\nSELECT COUNT(*) AS customer_count\nFROM revenue_by_year\nWHERE rev_2024 > 0\n  AND rev_2025 < 0.5 * rev_2024;",
+  "explanation": "Revenue is defined as orders with is_revenue = true, measured by net_revenue and grouped by order_date year. For each customer I computed 2024 and 2025 revenue (customers with no 2025 revenue count as 0). The count covers customers with positive 2024 revenue whose 2025 revenue is strictly less than half of their 2024 revenue."
+ },
+ "cost_usd": 0.00075163,
+ "duration_ms": 4839,
+ "wall_ms": 6771,
+ "attempts": 1,
+ "key": "ddf4d9edb43e9a34"
+}

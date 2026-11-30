@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(c.customer_id) AS customers_without_completed_order FROM marts.dim_customers AS c WHERE NOT EXISTS (SELECT 1 FROM marts.fct_orders AS o WHERE o.customer_id = c.customer_id AND o.status = 'completed')",
+  "explanation": "Counts customers in dim_customers with no order in fct_orders whose status is 'completed', including customers with no orders at all. I assumed that \"completed\" is stored as the status value 'completed', because the status values aren't documented here. If you meant any order that counts as revenue, filter on is_revenue instead."
+ },
+ "cost_usd": 0.004198499999999999,
+ "duration_ms": 3524,
+ "wall_ms": 5460,
+ "attempts": 1,
+ "key": "5029db2176f32537"
+}

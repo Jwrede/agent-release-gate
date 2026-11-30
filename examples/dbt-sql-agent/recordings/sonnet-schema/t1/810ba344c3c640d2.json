@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT MIN(o.order_date) AS first_completed_order_date FROM marts.fct_orders AS o WHERE o.customer_id = 42 AND o.status = 'completed'",
+  "explanation": "Returns the earliest order date among customer 42's orders with status 'completed'. I assumed that is the exact status value, since the listed schema doesn't show the possible values. I used fct_orders rather than dim_customers.first_order_date, which isn't stated to count only completed orders. A NULL result means no matching order was found."
+ },
+ "cost_usd": 0.0038687,
+ "duration_ms": 3386,
+ "wall_ms": 5111,
+ "attempts": 1,
+ "key": "810ba344c3c640d2"
+}

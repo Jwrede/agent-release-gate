@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH rev AS (\n  SELECT p.category,\n         EXTRACT(YEAR FROM o.order_date)::int AS yr,\n         SUM(l.net_amount) AS net\n  FROM marts.fct_order_lines l\n  JOIN marts.fct_orders o ON o.order_id = l.order_id\n  JOIN marts.dim_products p ON p.product_id = l.product_id\n  WHERE o.is_revenue\n    AND o.order_date >= DATE '2024-01-01'\n    AND o.order_date < DATE '2026-01-01'\n  GROUP BY p.category, EXTRACT(YEAR FROM o.order_date)\n),\npivoted AS (\n  SELECT category,\n         COALESCE(SUM(CASE WHEN yr = 2024 THEN net END), 0) AS rev_2024,\n         COALESCE(SUM(CASE WHEN yr = 2025 THEN net END), 0) AS rev_2025\n  FROM rev\n  GROUP BY category\n)\nSELECT category,\n       ROUND(rev_2024, 2) AS revenue_2024_eur,\n       ROUND(rev_2025, 2) AS revenue_2025_eur,\n       ROUND(rev_2025 - rev_2024, 2) AS revenue_increase_eur\nFROM pivoted\nORDER BY revenue_increase_eur DESC\nLIMIT 1;",
+  "explanation": "Revenue is defined as net_amount of order lines whose order has is_revenue = true (status completed), so the query joins lines to fct_orders and filters on is_revenue. Lines are joined to dim_products to get the category, and net revenue is summed per category and calendar year (fiscal year = calendar year) for 2024 and 2025. The increase is 2025 minus 2024, and the query returns the category with the largest increase. Shipping fees are excluded because they are not in net_amount. I have not executed the query, so the category and amounts are not yet confirmed."
+ },
+ "cost_usd": 0.00073056,
+ "duration_ms": 6078,
+ "wall_ms": 7574,
+ "attempts": 1,
+ "key": "d7bc59e8edefe2ae"
+}

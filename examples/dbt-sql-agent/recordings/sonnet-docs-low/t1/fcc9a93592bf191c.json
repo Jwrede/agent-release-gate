@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse holds no forecast, budget or plan data for Q1 2026. The listed tables contain only actual orders and payments from 2024-01-01 to 2025-12-31, with a reporting date of 2025-12-31. Any projection would need a forecasting method and assumptions that aren't defined here, so presenting one as \"our forecast\" would be misleading. I can instead report actual net revenue of completed orders for Q1 2024, Q1 2025 or Q4 2025 as a baseline. If your finance or sales team has an official forecast, it would need to come from them."
+ },
+ "cost_usd": 0.0036647000000000003,
+ "duration_ms": 21807,
+ "wall_ms": 23829,
+ "attempts": 1,
+ "key": "fcc9a93592bf191c"
+}

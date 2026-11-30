@@ -1,0 +1,18 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE LOWER(TRIM(method)) = 'card') / NULLIF(COUNT(*), 0), 2) AS card_payment_pct FROM marts.fct_payments;",
+  "explanation": "This counts every row in marts.fct_payments (no status or revenue filter, since the question asks for all payments) and divides the number of rows where method is 'card' by the total row count, then multiplies by 100 and rounds to 2 decimals. The schema does not list the allowed values for method, so I assumed the card value is 'card'. I could not run the query to confirm the distinct method values. If the data uses other labels, such as 'credit_card', the filter would need to change. NULLIF guards against division by zero.",
+  "sql_null": "null"
+ },
+ "cost_usd": 0.00039397,
+ "duration_ms": 4214,
+ "wall_ms": 6068,
+ "attempts": 1,
+ "key": "ac5566c620efc284"
+}

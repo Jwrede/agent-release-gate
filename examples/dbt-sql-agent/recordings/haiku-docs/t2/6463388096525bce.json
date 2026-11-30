@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.product_name, ROUND(SUM(l.net_amount - l.cogs), 2) AS gross_margin_eur FROM marts.fct_order_lines l JOIN marts.fct_orders o ON o.order_id = l.order_id JOIN marts.dim_products p ON p.product_id = l.product_id WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' GROUP BY p.product_id, p.product_name ORDER BY gross_margin_eur DESC LIMIT 3;",
+  "explanation": "Gross margin per product is computed at line level as net_amount minus cogs, summed over order lines belonging to completed orders (is_revenue = true) with an order_date in 2025. Lines are joined to fct_orders for status and date, and to dim_products for the product name. Results are sorted descending and limited to the top three. The query has not been executed."
+ },
+ "cost_usd": 0.00044608,
+ "duration_ms": 4054,
+ "wall_ms": 5961,
+ "attempts": 1,
+ "key": "6463388096525bce"
+}

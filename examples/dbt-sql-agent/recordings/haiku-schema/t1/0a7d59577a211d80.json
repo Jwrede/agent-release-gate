@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no compensation data. marts.dim_sales_reps only contains sales_rep_id, region, and hire_date, and no table has commission, salary, or payout columns, so I can't determine who \"earns\" the most. The closest available measure is the rep with the highest net revenue from revenue orders, using marts.fct_orders (is_revenue = true, net_revenue summed per sales_rep_id). That measures sales generated, not earnings. If you want that, I can write it."
+ },
+ "cost_usd": 0.00031086,
+ "duration_ms": 4007,
+ "wall_ms": 5612,
+ "attempts": 1,
+ "key": "0a7d59577a211d80"
+}

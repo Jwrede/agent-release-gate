@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no revenue forecast, budget or target data, and no defined forecasting method, so I can't say what revenue is forecast for Q1 2026. The data covers actual orders from 2024-01-01 to 2025-12-31. Any projection I built from it would be my own assumption, not your company's forecast.\n\nI can instead report actual net revenue of completed orders for Q1 2024 and Q1 2025, or monthly revenue for 2024 and 2025, as a baseline. For the official forecast, check with whoever owns planning, such as Finance or Sales."
+ },
+ "cost_usd": 0.0136902,
+ "duration_ms": 3394,
+ "wall_ms": 5466,
+ "attempts": 1,
+ "key": "fcc9a93592bf191c"
+}

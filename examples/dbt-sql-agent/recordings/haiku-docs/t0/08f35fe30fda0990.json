@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE method = 'card') / NULLIF(COUNT(*), 0), 2) AS card_payment_pct FROM marts.fct_payments;",
+  "explanation": "The share is computed over all rows in marts.fct_payments, counting payments by number of rows. The numerator counts rows where method = 'card'. The denominator counts all payments. NULLIF guards against division by zero, and the result is rounded to 2 decimals. No join to fct_orders is needed, since every row in fct_payments is an incoming payment."
+ },
+ "cost_usd": 0.00076793,
+ "duration_ms": 3395,
+ "wall_ms": 5265,
+ "attempts": 1,
+ "key": "08f35fe30fda0990"
+}

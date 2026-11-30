@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse tables available here contain no customer support ticket data. They cover customers, products, sales reps, orders, order lines and payments, so the number of tickets enterprise customers opened in 2025 can't be calculated. Orders, returns or cancellations would not be a valid substitute for tickets. To answer this, you would need data from your support or helpdesk system, with a customer ID and ticket open date, loaded into the warehouse. It could then be joined to marts.dim_customers to filter for the enterprise segment."
+ },
+ "cost_usd": 0.012884200000000002,
+ "duration_ms": 2390,
+ "wall_ms": 3941,
+ "attempts": 1,
+ "key": "08a1af73ab464020"
+}

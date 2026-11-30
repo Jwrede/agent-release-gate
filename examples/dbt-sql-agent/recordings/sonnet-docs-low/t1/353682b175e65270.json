@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "low",
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT r.region, ROUND(SUM(o.net_revenue), 2) AS revenue_2025\nFROM marts.fct_orders AS o\nJOIN marts.dim_sales_reps AS r ON r.sales_rep_id = o.sales_rep_id\nWHERE o.is_revenue\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\nGROUP BY r.region\nORDER BY revenue_2025 DESC\nLIMIT 1",
+  "explanation": "Returns the sales region with the highest 2025 revenue, meaning net revenue of completed orders by order date, excluding shipping fees. The region is that of the sales rep responsible for the order."
+ },
+ "cost_usd": 0.0039844,
+ "duration_ms": 3164,
+ "wall_ms": 4868,
+ "attempts": 1,
+ "key": "353682b175e65270"
+}

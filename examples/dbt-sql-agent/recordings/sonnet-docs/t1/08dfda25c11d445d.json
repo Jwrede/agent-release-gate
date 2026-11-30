@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS customer_count FROM marts.dim_customers",
+  "explanation": "Counts all customer accounts (companies) in dim_customers, which has one row per account. This includes accounts with no completed orders. To count only customers who have bought something, filter on lifetime_orders > 0."
+ },
+ "cost_usd": 0.0029535000000000004,
+ "duration_ms": 3023,
+ "wall_ms": 4813,
+ "attempts": 1,
+ "key": "08dfda25c11d445d"
+}

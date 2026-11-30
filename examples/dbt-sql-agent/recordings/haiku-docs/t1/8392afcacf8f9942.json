@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS late_invoice_payments\nFROM marts.fct_payments p\nJOIN marts.fct_orders o ON o.order_id = p.order_id\nWHERE o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'\n  AND p.method = 'invoice'\n  AND (p.paid_at - o.order_date) > 30",
+  "explanation": "Joins fct_payments to fct_orders on order_id, keeps payments whose order was placed in 2025 and whose method is invoice, and counts those where days to pay (paid_at minus order_date) is greater than 30. Payments are only recorded for paid (completed or returned) orders, so no status filter is needed to avoid counting unpaid orders."
+ },
+ "cost_usd": 0.00038915,
+ "duration_ms": 3757,
+ "wall_ms": 5759,
+ "attempts": 1,
+ "key": "8392afcacf8f9942"
+}

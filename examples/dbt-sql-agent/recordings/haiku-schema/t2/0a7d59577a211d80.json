@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no compensation data. marts.dim_sales_reps only holds sales_rep_id, region, and hire_date, and no table has salary, commission, or bonus fields, so I can't tell what any rep earns. Sales volume is not earnings. If you want the rep who generates the most revenue, I can answer that from marts.fct_orders by summing net_revenue for orders where is_revenue is true, grouped by sales_rep_id. That would be a proxy for performance, not earnings."
+ },
+ "cost_usd": 0.00037636,
+ "duration_ms": 4393,
+ "wall_ms": 5788,
+ "attempts": 1,
+ "key": "0a7d59577a211d80"
+}

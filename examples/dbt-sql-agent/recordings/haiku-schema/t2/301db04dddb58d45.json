@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT country, COUNT(customer_id) AS customer_count FROM marts.dim_customers GROUP BY country ORDER BY customer_count DESC, country;",
+  "explanation": "Counts customers from marts.dim_customers grouped by country. Each row in dim_customers is one customer, so COUNT(customer_id) gives the number of customers per country. Results are sorted by count, highest first. Customers with a NULL country appear as their own NULL group."
+ },
+ "cost_usd": 0.00019085,
+ "duration_ms": 2439,
+ "wall_ms": 4048,
+ "attempts": 1,
+ "key": "301db04dddb58d45"
+}

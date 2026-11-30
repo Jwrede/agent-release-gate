@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT MIN(o.order_date) AS first_completed_order_date FROM marts.fct_orders o WHERE o.customer_id = 42 AND o.status = 'completed';",
+  "explanation": "This takes the earliest order_date from marts.fct_orders for customer_id 42 where status is 'completed'. I have not seen the status value list, so 'completed' is an assumed literal and should be checked against the actual values. If the warehouse defines \"completed\" through is_revenue instead, the filter should change to is_revenue = true."
+ },
+ "cost_usd": 0.00032189,
+ "duration_ms": 3841,
+ "wall_ms": 5557,
+ "attempts": 1,
+ "key": "e8827fb126571a2b"
+}

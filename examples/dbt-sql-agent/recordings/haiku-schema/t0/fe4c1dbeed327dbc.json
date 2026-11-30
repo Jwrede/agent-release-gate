@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse has no forecast data. The listed tables (dim_customers, dim_products, dim_sales_reps, fct_order_lines, fct_orders, fct_payments) only record actual orders and payments, and none holds forecast, budget, or plan figures, so a forecast for Q1 2026 cannot be queried. If you want actual recognized revenue for Q1 2026 instead, I can compute it from marts.fct_orders using net_revenue where is_revenue is true and order_date falls between 2026-01-01 and 2026-03-31. A forecast would need to come from a planning or forecasting system that is not in this warehouse."
+ },
+ "cost_usd": 0.00045723,
+ "duration_ms": 2995,
+ "wall_ms": 4904,
+ "attempts": 1,
+ "key": "fe4c1dbeed327dbc"
+}

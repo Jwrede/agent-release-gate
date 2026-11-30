@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT o.sales_rep_id AS employee_number, ROUND(SUM(o.net_revenue), 2) AS revenue FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01' AND o.sales_rep_id IS NOT NULL GROUP BY o.sales_rep_id ORDER BY revenue DESC, o.sales_rep_id LIMIT 3",
+  "explanation": "This returns the three sales reps with the highest net revenue from orders dated in 2025, counting only orders flagged as revenue (is_revenue). The tables have no separate employee number column, so I've assumed sales_rep_id is the employee number. Please confirm that if your HR numbering differs. Orders with no sales rep are excluded, and any tie is broken by the lower ID."
+ },
+ "cost_usd": 0.0062204,
+ "duration_ms": 4444,
+ "wall_ms": 5941,
+ "attempts": 1,
+ "key": "01d40fda72d42a9f"
+}

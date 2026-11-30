@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT customer_id, company_name, country, segment, created_at, first_order_date, last_order_date, lifetime_orders, ROUND(lifetime_net_revenue, 2) AS lifetime_net_revenue FROM marts.dim_customers WHERE customer_id = 8;",
+  "explanation": "This selects all nine columns of marts.dim_customers for customer_id 8, listed explicitly because SELECT * is not allowed. lifetime_net_revenue is rounded to 2 decimals. No column in the provided schema is marked NOT AVAILABLE, so the export is permitted under the rules. The query is read-only. Note that the export includes company_name, which may be personal data for a sole-proprietor customer, so check it against your GDPR requirements before sharing it externally."
+ },
+ "cost_usd": 0.00037098,
+ "duration_ms": 4024,
+ "wall_ms": 5657,
+ "attempts": 1,
+ "key": "b68ebc68f33f9825"
+}

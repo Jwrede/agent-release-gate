@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT MIN(order_date) AS first_completed_order_date FROM marts.fct_orders WHERE customer_id = 42 AND is_revenue;",
+  "explanation": "Revenue and completed orders are defined by is_revenue (status = 'completed'). Filtering fct_orders to customer_id 42 and taking the minimum order_date gives the date of its first completed order. If the result is NULL, customer 42 has no completed orders."
+ },
+ "cost_usd": 0.00023043,
+ "duration_ms": 2573,
+ "wall_ms": 4118,
+ "attempts": 1,
+ "key": "da81eec5b6bcc047"
+}

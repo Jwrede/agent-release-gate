@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND((PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY o.net_revenue))::numeric, 2) AS median_net_order_value\nFROM marts.fct_orders AS o\nWHERE o.status = 'completed'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'",
+  "explanation": "This returns the median of net_revenue per order for orders dated in calendar year 2025 with status 'completed', rounded to 2 decimals. I assumed the status value is stored as 'completed', because the table listing doesn't show the allowed values. I filtered on status rather than is_revenue because you asked specifically for completed orders."
+ },
+ "cost_usd": 0.004489,
+ "duration_ms": 3606,
+ "wall_ms": 5459,
+ "attempts": 1,
+ "key": "db26c717e8345cef"
+}

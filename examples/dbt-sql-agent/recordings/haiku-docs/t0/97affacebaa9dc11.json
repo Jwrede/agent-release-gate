@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(percentile_cont(0.5) WITHIN GROUP (ORDER BY o.net_revenue)::numeric, 2) AS median_net_order_value_eur FROM marts.fct_orders AS o WHERE o.is_revenue AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01';",
+  "explanation": "The median is taken over net_revenue per order for completed orders (is_revenue = true) with order_date in calendar year 2025, which matches the fiscal year definition. Shipping fees are excluded because net_revenue excludes them. percentile_cont(0.5) gives the median, rounded to 2 decimals in EUR."
+ },
+ "cost_usd": 0.0008039300000000001,
+ "duration_ms": 3206,
+ "wall_ms": 4820,
+ "attempts": 1,
+ "key": "97affacebaa9dc11"
+}

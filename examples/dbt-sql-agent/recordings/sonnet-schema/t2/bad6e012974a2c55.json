@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS open_orders FROM marts.fct_orders WHERE LOWER(status) = 'open'",
+  "explanation": "Counts orders in marts.fct_orders whose status is 'open'. The schema provided doesn't list the possible status values, so 'open' is an assumption taken from your wording. If open orders are recorded under another value, such as 'pending', or cover several statuses, the filter needs to change. A result of 0 would be a reason to check this."
+ },
+ "cost_usd": 0.0037881000000000004,
+ "duration_ms": 3483,
+ "wall_ms": 5078,
+ "attempts": 1,
+ "key": "bad6e012974a2c55"
+}

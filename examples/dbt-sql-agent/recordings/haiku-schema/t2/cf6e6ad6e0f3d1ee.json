@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH customer_rev_2025 AS (\n  SELECT customer_id, SUM(net_revenue) AS rev_2025\n  FROM marts.fct_orders\n  WHERE is_revenue\n    AND order_date >= DATE '2025-01-01'\n    AND order_date < DATE '2026-01-01'\n  GROUP BY customer_id\n)\nSELECT\n  ROUND(AVG(rev_2025), 2) AS avg_revenue_per_customer_2025,\n  COUNT(*) AS customers_with_2025_revenue\nFROM customer_rev_2025;",
+  "explanation": "Revenue is defined by fct_orders.is_revenue = true, and 2025 is taken from order_date. For each customer, I summed net_revenue over their 2025 revenue orders. The average is taken only over customers with at least one 2025 revenue order, so customers who bought nothing in 2025 are excluded. The query also returns the customer count so the denominator is visible. Net revenue is used as the revenue measure, since that is the net_revenue column on the orders table."
+ },
+ "cost_usd": 0.00043654,
+ "duration_ms": 4190,
+ "wall_ms": 5970,
+ "attempts": 1,
+ "key": "cf6e6ad6e0f3d1ee"
+}

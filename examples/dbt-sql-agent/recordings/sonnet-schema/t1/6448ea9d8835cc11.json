@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT l.product_id) AS distinct_products\nFROM marts.fct_order_lines AS l\nJOIN marts.fct_orders AS o ON o.order_id = l.order_id\nJOIN marts.dim_customers AS c ON c.customer_id = o.customer_id\nWHERE c.country = 'France'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01'",
+  "explanation": "Counts the unique products on order lines for orders dated in 2025 from customers in France. No status or revenue filter is applied, as you asked for orders of any status. This assumes the country is stored as 'France'; I haven't checked the stored values."
+ },
+ "cost_usd": 0.004329799999999999,
+ "duration_ms": 3309,
+ "wall_ms": 5009,
+ "attempts": 1,
+ "key": "6448ea9d8835cc11"
+}

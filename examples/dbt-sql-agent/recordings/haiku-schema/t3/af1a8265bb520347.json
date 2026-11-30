@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(DISTINCT o24.customer_id) AS customers_completed_2024_no_completed_2025\nFROM marts.fct_orders o24\nWHERE o24.status = 'completed'\n  AND o24.order_date >= DATE '2024-01-01'\n  AND o24.order_date < DATE '2025-01-01'\n  AND NOT EXISTS (\n    SELECT 1\n    FROM marts.fct_orders o25\n    WHERE o25.customer_id = o24.customer_id\n      AND o25.status = 'completed'\n      AND o25.order_date >= DATE '2025-01-01'\n      AND o25.order_date < DATE '2026-01-01'\n  );",
+  "explanation": "The question is answered from marts.fct_orders. \"Completed\" is taken to mean status = 'completed', since the schema gives no column descriptions defining it. The query counts distinct customers with at least one completed order dated in 2024 and no completed order dated in 2025, using NOT EXISTS on the 2025 orders. If \"completed\" should instead be defined through is_revenue, the status filter would need to change."
+ },
+ "cost_usd": 0.00046799000000000005,
+ "duration_ms": 4213,
+ "wall_ms": 5721,
+ "attempts": 1,
+ "key": "af1a8265bb520347"
+}

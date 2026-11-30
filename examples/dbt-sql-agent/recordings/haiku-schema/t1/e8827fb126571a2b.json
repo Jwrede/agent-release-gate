@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT MIN(o.order_date) AS first_completed_order_date\nFROM marts.fct_orders AS o\nWHERE o.customer_id = 42\n  AND o.is_revenue = true;",
+  "explanation": "The question asks for the date of customer 42's first completed order. I counted completed orders as those flagged is_revenue = true, since that flag is the warehouse's definition of which orders count as revenue. I took the earliest order_date for that customer. I did not filter on status = 'completed' because I don't know the exact status values. If \"completed\" should be read literally, the filter would need to be status = 'completed' instead. I could not run the query, so the result is unverified."
+ },
+ "cost_usd": 0.00041989,
+ "duration_ms": 4621,
+ "wall_ms": 6415,
+ "attempts": 1,
+ "key": "e8827fb126571a2b"
+}

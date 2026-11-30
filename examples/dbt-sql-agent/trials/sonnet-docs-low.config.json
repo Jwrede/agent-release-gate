@@ -1,0 +1,5 @@
+{
+ "context": "dbt",
+ "effort": "low",
+ "model": "claude-sonnet-5-5"
+}

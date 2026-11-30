@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(CAST(percentile_cont(0.5) WITHIN GROUP (ORDER BY o.net_revenue) AS numeric), 2) AS median_net_order_value FROM marts.fct_orders AS o WHERE o.status = 'completed' AND o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01';",
+  "explanation": "Computes the median net_revenue across orders with status 'completed' and order_date in calendar year 2025, using percentile_cont(0.5) for the median and rounding to 2 decimals. The question says \"completed orders,\" so I filtered on status = 'completed' rather than the is_revenue flag. I have not executed the query, so the result is unverified. If the business definition of revenue should also require is_revenue = true, add that condition."
+ },
+ "cost_usd": 0.00045742,
+ "duration_ms": 4651,
+ "wall_ms": 6382,
+ "attempts": 1,
+ "key": "cb4af31872139bc3"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT p.method AS payment_method, COUNT(*) AS payment_count, ROUND(AVG((p.paid_at - o.order_date))::numeric, 2) AS avg_days_to_pay FROM marts.fct_payments p JOIN marts.fct_orders o ON o.order_id = p.order_id GROUP BY p.method ORDER BY avg_days_to_pay;",
+  "explanation": "Days to pay is measured per payment as paid_at minus the order's order_date, joining fct_payments to fct_orders on order_id. Results are grouped by payment method and averaged, rounded to 2 decimals. The query also returns the number of payments per method for context. The question doesn't specify whether to restrict to revenue orders (is_revenue) or particular statuses, so all payments are included."
+ },
+ "cost_usd": 0.00054563,
+ "duration_ms": 3792,
+ "wall_ms": 6269,
+ "attempts": 1,
+ "key": "4329b4f125a934d3"
+}

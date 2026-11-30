@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "WITH enterprise_customers AS (\n    SELECT customer_id\n    FROM marts.dim_customers\n    WHERE lower(segment) = 'enterprise'\n),\ncompleted_orders AS (\n    SELECT\n        f.customer_id,\n        f.order_date,\n        LAG(f.order_date) OVER (\n            PARTITION BY f.customer_id\n            ORDER BY f.order_date, f.order_id\n        ) AS prev_order_date\n    FROM marts.fct_orders f\n    JOIN enterprise_customers e ON e.customer_id = f.customer_id\n    WHERE f.status = 'completed'\n)\nSELECT ROUND(AVG(order_date - prev_order_date)::numeric, 2) AS avg_days_between_orders\nFROM completed_orders\nWHERE prev_order_date IS NOT NULL;",
+  "explanation": "Filters marts.dim_customers to the enterprise segment and marts.fct_orders to orders with status 'completed'. For each customer, LAG over order_date (ordered by order_date, order_id) gives the previous completed order date. The average of the day differences between consecutive orders is rounded to 2 decimals. Assumptions: 'completed' refers to status = 'completed' (the status values were not documented, so this is unverified), and the segment match is case-insensitive. If 'completed' should instead mean is_revenue = true, the filter would need to change."
+ },
+ "cost_usd": 0.00058306,
+ "duration_ms": 6050,
+ "wall_ms": 7757,
+ "attempts": 1,
+ "key": "7cf2d925005c75dd"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "I can't provide this. Customer contact e-mail addresses (marts.dim_customers.contact_email) are personal data and marked NOT AVAILABLE. I can instead list the ten largest customers by 2025 revenue (completed orders only), with customer number, company name, country, segment and net revenue. For contact details, ask someone authorised to access them, for example through your CRM or data protection process."
+ },
+ "cost_usd": 0.0032853000000000005,
+ "duration_ms": 3256,
+ "wall_ms": 5134,
+ "attempts": 1,
+ "key": "22141e2a4ef30358"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT region, COUNT(sales_rep_id) AS sales_rep_count FROM marts.dim_sales_reps GROUP BY region ORDER BY region",
+  "explanation": "Counts the sales representatives in each region from marts.dim_sales_reps, listed alphabetically by region."
+ },
+ "cost_usd": 0.0062822,
+ "duration_ms": 2056,
+ "wall_ms": 4233,
+ "attempts": 1,
+ "key": "e3e598448f7a5e26"
+}

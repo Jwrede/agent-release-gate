@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE o.status = 'returned') / NULLIF(COUNT(*), 0), 2) AS returned_pct FROM marts.fct_orders AS o WHERE o.order_date >= DATE '2025-01-01' AND o.order_date < DATE '2026-01-01'",
+  "explanation": "This is the number of orders with status 'returned' as a percentage of all orders placed in 2025 (by order_date). The denominator includes every status: completed, cancelled, returned and open."
+ },
+ "cost_usd": 0.013006199999999999,
+ "duration_ms": 2321,
+ "wall_ms": 4398,
+ "attempts": 1,
+ "key": "b0d9ec1cea2099ae"
+}

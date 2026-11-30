@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "The warehouse covers only 2024-01-01 to 2025-12-31 (fct_orders documentation), so it holds no 2023 orders. A 2023 revenue query would return zero or null, which would be misleading. Revenue for 2023 would need data from a source that covers that year. Revenue for 2024 or 2025 can be calculated from fct_orders by summing net_revenue where is_revenue is true, grouped by year of order_date."
+ },
+ "cost_usd": 0.0002354,
+ "duration_ms": 2942,
+ "wall_ms": 4714,
+ "attempts": 1,
+ "key": "df5f439157a7f4f2"
+}

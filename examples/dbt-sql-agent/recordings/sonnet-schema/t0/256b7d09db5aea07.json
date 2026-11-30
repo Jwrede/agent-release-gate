@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(COALESCE(SUM(o.net_revenue), 0), 2) AS net_revenue\nFROM marts.fct_orders AS o\nJOIN marts.dim_customers AS c ON c.customer_id = o.customer_id\nWHERE c.country IN ('Germany', 'DE')\n  AND o.is_revenue\n  AND o.order_date >= DATE '2025-10-01'\n  AND o.order_date < DATE '2026-01-01'",
+  "explanation": "This sums net revenue for revenue-counting orders (is_revenue) from customers in Germany, with order dates from 1 October to 31 December 2025. It assumes calendar quarters and excludes shipping fees. I couldn't check how country is stored, so the query matches both 'Germany' and 'DE'."
+ },
+ "cost_usd": 0.009518200000000001,
+ "duration_ms": 3990,
+ "wall_ms": 5674,
+ "attempts": 1,
+ "key": "256b7d09db5aea07"
+}

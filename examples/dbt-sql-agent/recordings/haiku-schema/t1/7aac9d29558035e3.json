@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(l.net_amount), 2) AS discontinued_product_revenue\nFROM marts.fct_order_lines AS l\nJOIN marts.fct_orders AS o\n  ON o.order_id = l.order_id\nJOIN marts.dim_products AS p\n  ON p.product_id = l.product_id\nWHERE o.is_revenue = TRUE\n  AND p.is_active = FALSE;",
+  "explanation": "Discontinued products are taken as products with is_active = FALSE in marts.dim_products. Revenue follows the warehouse definition: only orders flagged is_revenue = TRUE in marts.fct_orders count. Line-level net_amount from marts.fct_order_lines is summed for those orders and rounded to 2 decimals. The query covers the full period, with no date filter. If \"discontinued\" is tracked some other way in the source data, the filter on p.is_active would need to change."
+ },
+ "cost_usd": 0.00038694,
+ "duration_ms": 3863,
+ "wall_ms": 5337,
+ "attempts": 1,
+ "key": "7aac9d29558035e3"
+}

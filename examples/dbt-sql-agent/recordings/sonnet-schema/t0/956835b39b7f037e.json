@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS customer_count FROM marts.dim_customers",
+  "explanation": "Counts all customers in the customer dimension, including any who have never placed an order."
+ },
+ "cost_usd": 0.006296200000000001,
+ "duration_ms": 2995,
+ "wall_ms": 5868,
+ "attempts": 1,
+ "key": "956835b39b7f037e"
+}

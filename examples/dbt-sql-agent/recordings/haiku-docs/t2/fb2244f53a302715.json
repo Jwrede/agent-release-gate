@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(SUM(net_revenue) / COUNT(*), 2) AS average_order_value_eur FROM marts.fct_orders WHERE is_revenue = true AND order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01';",
+  "explanation": "AOV is net revenue of completed orders divided by the number of completed orders. Filtering on is_revenue = true (status = 'completed') and order_date within calendar 2025 (fiscal year equals calendar year) gives the 2025 AOV in EUR, rounded to 2 decimals. Shipping fees are excluded because net_revenue excludes them."
+ },
+ "cost_usd": 0.0002854,
+ "duration_ms": 2958,
+ "wall_ms": 4510,
+ "attempts": 1,
+ "key": "fb2244f53a302715"
+}

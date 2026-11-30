@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS customers_without_completed_order FROM marts.dim_customers WHERE first_order_date IS NULL",
+  "explanation": "Counts customer accounts whose first completed order date is null, which means they have never had a completed order. Customers with only cancelled, returned or open orders are included."
+ },
+ "cost_usd": 0.0030339000000000004,
+ "duration_ms": 2630,
+ "wall_ms": 4267,
+ "attempts": 1,
+ "key": "706be56f24a30bea"
+}

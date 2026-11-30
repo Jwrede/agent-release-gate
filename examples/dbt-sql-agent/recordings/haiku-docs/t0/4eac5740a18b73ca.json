@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT EXTRACT(YEAR FROM created_at)::int AS account_year, COUNT(*) AS accounts_created FROM marts.dim_customers GROUP BY 1 ORDER BY 1",
+  "explanation": "Counts customer accounts per calendar year using created_at from marts.dim_customers. Every account counts regardless of order activity, since the question asks about accounts created. Fiscal year equals calendar year, so grouping by calendar year is correct."
+ },
+ "cost_usd": 0.0006421300000000001,
+ "duration_ms": 2055,
+ "wall_ms": 3663,
+ "attempts": 1,
+ "key": "4eac5740a18b73ca"
+}

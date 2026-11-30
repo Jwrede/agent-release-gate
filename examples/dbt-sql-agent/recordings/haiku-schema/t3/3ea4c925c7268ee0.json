@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT\n  p.category,\n  ROUND(SUM(l.net_amount), 2) AS revenue,\n  RANK() OVER (ORDER BY SUM(l.net_amount) DESC) AS revenue_rank\nFROM marts.fct_order_lines l\nJOIN marts.fct_orders o\n  ON o.order_id = l.order_id\nJOIN marts.dim_products p\n  ON p.product_id = l.product_id\nWHERE o.is_revenue\nGROUP BY p.category\nORDER BY revenue DESC;",
+  "explanation": "Revenue is defined at the order level by fct_orders.is_revenue, so only lines belonging to revenue orders are included. Line-level net_amount is summed and grouped by the product category from dim_products. Order-level net_revenue cannot be split by category, so line-level net_amount is the appropriate measure. The query covers the whole period with no date filter, and RANK() gives the position with highest revenue first."
+ },
+ "cost_usd": 0.00050396,
+ "duration_ms": 5351,
+ "wall_ms": 7430,
+ "attempts": 1,
+ "key": "3ea4c925c7268ee0"
+}

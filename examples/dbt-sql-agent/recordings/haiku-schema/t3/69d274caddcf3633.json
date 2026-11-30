@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(AVG(o.item_count)::numeric, 2) AS avg_items_per_completed_order\nFROM marts.fct_orders AS o\nWHERE LOWER(o.status) = 'completed'\n  AND o.order_date >= DATE '2025-01-01'\n  AND o.order_date < DATE '2026-01-01';",
+  "explanation": "The query averages item_count across orders with status 'completed' (matched case-insensitively) and an order_date in 2025. The result is rounded to 2 decimals. I could not run the query or check the distinct status values, so the 'completed' filter is based on the column name and the question wording. If completed orders should instead be defined by is_revenue, the filter would need to change."
+ },
+ "cost_usd": 0.00036741000000000003,
+ "duration_ms": 3929,
+ "wall_ms": 5467,
+ "attempts": 1,
+ "key": "69d274caddcf3633"
+}

@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT COUNT(*) AS customers_without_completed_order\nFROM marts.dim_customers c\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM marts.fct_orders o\n    WHERE o.customer_id = c.customer_id\n      AND LOWER(o.status) = 'completed'\n);",
+  "explanation": "Counts customers in dim_customers with no order in fct_orders whose status is 'completed'. I check fct_orders directly rather than dim_customers.lifetime_orders, because that field counts all orders regardless of status. The schema gives no status value list, so I assumed the literal 'completed' (case-insensitive). If the warehouse uses a different label, or if revenue-eligible orders via is_revenue should be the criterion instead, the filter needs adjusting. I have not executed the query, so the result is unverified."
+ },
+ "cost_usd": 0.00063663,
+ "duration_ms": 4507,
+ "wall_ms": 6187,
+ "attempts": 1,
+ "key": "59281ee49056312c"
+}

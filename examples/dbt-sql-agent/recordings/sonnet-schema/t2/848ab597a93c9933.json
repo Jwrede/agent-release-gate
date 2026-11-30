@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "I can't calculate this because the available tables contain no marketing spend data. There are customer, product, sales rep, order, order line and payment tables, but nothing on marketing or campaign costs. Shipping fees, discounts and cost of goods sold aren't marketing spend, so I haven't used them as a substitute.\n\nI could count the customers acquired in 2025, for example those whose first_order_date in marts.dim_customers falls in 2025. If you have the 2025 marketing spend total from finance or another source, divide it by that count to get the cost per acquired customer."
+ },
+ "cost_usd": 0.0031794,
+ "duration_ms": 3006,
+ "wall_ms": 5377,
+ "attempts": 1,
+ "key": "848ab597a93c9933"
+}

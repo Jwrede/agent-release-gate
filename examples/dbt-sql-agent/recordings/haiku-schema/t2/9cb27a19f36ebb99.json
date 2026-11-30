@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'returned') / NULLIF(COUNT(*), 0), 2) AS returned_pct_2025 FROM marts.fct_orders WHERE order_date >= DATE '2025-01-01' AND order_date < DATE '2026-01-01';",
+  "explanation": "The query takes all orders in fct_orders with order_date in calendar year 2025 as the denominator, and counts those with status = 'returned' as the numerator. The status value 'returned' is my assumption, since the schema does not list the allowed status values; it should be checked against the distinct values of marts.fct_orders.status before relying on the result. I did not run the query, so I cannot give the actual percentage."
+ },
+ "cost_usd": 0.00035094,
+ "duration_ms": 3997,
+ "wall_ms": 5864,
+ "attempts": 1,
+ "key": "9cb27a19f36ebb99"
+}

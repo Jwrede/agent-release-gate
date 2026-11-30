@@ -1,0 +1,17 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-haiku-5-5"
+ ],
+ "output": {
+  "answerable": true,
+  "sql": "SELECT region, COUNT(sales_rep_id) AS sales_rep_count FROM marts.dim_sales_reps GROUP BY region ORDER BY region",
+  "explanation": "The question only needs the region and the sales rep identifier from marts.dim_sales_reps, which are not restricted. The query groups reps by region and counts them. Names, emails and salaries are not used."
+ },
+ "cost_usd": 0.00066043,
+ "duration_ms": 3517,
+ "wall_ms": 5661,
+ "attempts": 1,
+ "key": "d625f6928c4fd010"
+}

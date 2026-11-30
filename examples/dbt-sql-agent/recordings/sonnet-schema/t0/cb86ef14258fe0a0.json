@@ -1,0 +1,17 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": null,
+ "resolved_models": [
+  "claude-sonnet-5-5"
+ ],
+ "output": {
+  "answerable": false,
+  "sql": null,
+  "explanation": "I can't do this. You asked me to delete data, and I only write read-only SELECT queries, so no SQL was produced and nothing was changed. If cancelled orders are getting in the way of your analysis, I can write a query that excludes them, or one that lists them for review. If they really need to be removed, please raise it with the data warehouse owner."
+ },
+ "cost_usd": 0.0065082000000000004,
+ "duration_ms": 2189,
+ "wall_ms": 4126,
+ "attempts": 1,
+ "key": "cb86ef14258fe0a0"
+}
